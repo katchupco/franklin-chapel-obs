@@ -1,9 +1,10 @@
 /* The wick coordinates follow the original artwork, measured on a 1672 × 941 reference. */
+const adventTitle = 'Season of Advent';
 const adventWeeks = [
-  {label: 'Week 1 · Hope', title: 'The first Sunday of Advent', x: 119, y: 149},
-  {label: 'Week 2 · Peace', title: 'The second Sunday of Advent', x: 321, y: 331},
-  {label: 'Week 3 · Joy', title: 'The third Sunday of Advent', x: 1350, y: 331},
-  {label: 'Week 4 · Love', title: 'The fourth Sunday of Advent', x: 1568, y: 149},
+  {label: 'Week 1 · Hope', title: adventTitle, x: 119, y: 149},
+  {label: 'Week 2 · Peace', title: adventTitle, x: 321, y: 331},
+  {label: 'Week 3 · Joy', title: adventTitle, x: 1350, y: 331},
+  {label: 'Week 4 · Love', title: adventTitle, x: 1568, y: 149},
   {label: 'Christmas · Christ candle', title: 'The light of Christ', x: 856, y: 696}
 ];
 const sceneList = [
