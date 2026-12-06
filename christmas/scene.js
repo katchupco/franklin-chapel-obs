@@ -22,7 +22,7 @@ if (!cameraScenes.has(sceneName)) {
 const messages = {
   welcome: [season.title, 'Christmas', 'at the Chapel', 'Welcome home. We saved a seat for you.'],
   starting: [season.title, 'Worship', 'begins soon', 'Take a moment to quiet your heart.'],
-  countdown: ['Worship begins in', '05:00', '', '“O come, let us adore Him.”'],
+  countdown: ['Worship begins in', '5:00', '', '“O come, let us adore Him.”'],
   brb: ['Worship will resume shortly', 'Be right', 'back', 'Thank you for staying with us.'],
   ending: ['Until we meet again', 'Go in', 'peace', 'We love you, and there’s nothing you can do about it.'],
   announcement: ['Life at Franklin Chapel', 'Coming up', '', ''],
@@ -46,7 +46,9 @@ if (sceneName === 'countdown') {
   const tick = () => {
     const seconds = Math.max(0, Math.ceil((finish - Date.now()) / 1000));
     const pad = (n) => String(n).padStart(2, '0');
-    get('headline').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+    get('headline').textContent = Math.floor(seconds / 60) + ':' + pad(seconds % 60);
+    const length = get('headline').textContent.length;
+    get('headline').style.setProperty('--timer-size', Math.min(39, 146 / (length - .25)) + 'cqw');
     if (seconds === 0) {get('eyebrow').textContent = 'Worship begins now'; clearInterval(interval);}
   };
   const interval = setInterval(tick, 250);
