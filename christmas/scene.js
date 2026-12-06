@@ -20,7 +20,7 @@ if (!cameraScenes.has(sceneName)) {
   });
 }
 const messages = {
-  welcome: [season.title, 'Christmas', 'at the Chapel', 'Welcome home. We saved a seat for you.'],
+  welcome: [season.title, 'Welcome', '’Tis the season', 'Welcome home. We saved a seat for you.'],
   starting: [season.title, 'Worship', 'begins soon', 'Take a moment to quiet your heart.'],
   countdown: ['Worship begins in', '5:00', '', '“O come, let us adore Him.”'],
   brb: ['Worship will resume shortly', 'Be right', 'back', 'Thank you for staying with us.'],

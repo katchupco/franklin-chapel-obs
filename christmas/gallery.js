@@ -13,7 +13,7 @@ for (const [id, label] of sceneList) {
 function update() {
   const url = new URL('scene.html', location.href);
   url.searchParams.set('scene', active);
-  url.searchParams.set('v', 'christmas-ornament');
+  url.searchParams.set('v', 'welcome-season');
   url.searchParams.set('week', week.value);
   const preview = new URL(url);
   preview.searchParams.set('preview', '1');
