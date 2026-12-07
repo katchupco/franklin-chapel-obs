@@ -53,36 +53,52 @@ body[data-scene="reel"] h1{font-size:5.35cqw}body[data-scene="reel"] #subhead{ma
 
 
 /* The headings use an original lettering face with a second cut through each numeral. */
-.brand{left:50%;top:6.7%;transform:translateX(-50%);gap:.75cqw;text-shadow:0 .08cqw .6cqw #270714}
-.brand img{width:2.8cqw;height:2.8cqw}
-.brand strong{font-size:.86cqw;letter-spacing:.21em}.brand span{font-size:.69cqw;letter-spacing:.15em}
-.message{left:3%;top:48.5%;width:94%;text-align:center}
-.message .eyebrow,.scripture-card .eyebrow{display:block;color:#ffdccd;font:400 .94cqw/1.35 Spinnaker,sans-serif;letter-spacing:.32em;margin-bottom:1.6cqw}
-#headline{font:400 12cqw/.88 "Chapel Glass",sans-serif;letter-spacing:.005em;text-transform:uppercase;color:#fff0e1;text-shadow:0 .08cqw .55cqw #340b1b}
-#headline em{display:block;margin-top:1.05cqw;font:400 1.52cqw/1.25 Spinnaker,Arial,sans-serif;letter-spacing:.46em;text-transform:uppercase;color:#ffe6d3}
-#subhead{margin:1.9cqw auto 0;font-size:1.05cqw;color:#f4d6c5;max-width:66ch}
+.brand{left:50%;top:5.4%;transform:translateX(-50%);gap:.95cqw;text-shadow:0 .08cqw .6cqw #270714}
+.brand img{width:3.6cqw;height:3.6cqw}
+.brand strong{font-size:1.35cqw;letter-spacing:.16em}.brand span{font-size:1.03cqw;letter-spacing:.11em}
+.message{left:4%;top:44.2%;width:92%;text-align:center}
+.message .eyebrow,.scripture-card .eyebrow{display:block;color:#ffe4d7;font:400 1.95cqw/1.22 Spinnaker,sans-serif;letter-spacing:.16em;margin-bottom:1.1cqw;text-shadow:0 .1cqw .5cqw #290712}
+#headline{font:400 18.4cqw/.86 "Chapel Glass",sans-serif;letter-spacing:.005em;text-transform:uppercase;color:#fff0e1;-webkit-text-stroke:.022cqw currentColor;text-shadow:0 .08cqw .55cqw #340b1b}
+#headline em{display:block;margin-top:1.1cqw;font:400 4.05cqw/1.12 Spinnaker,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffead9;-webkit-text-stroke:0}
+#subhead{margin:1.15cqw auto 0;font-size:2cqw;line-height:1.26;color:#ffe9dc;max-width:82cqw;text-shadow:0 .12cqw .32cqw #260710,0 0 .8cqw #260710}
 #subhead:empty{display:none}
-.footer{left:auto;right:5%;bottom:6.3%;font:400 .76cqw/1.45 Spinnaker,sans-serif;letter-spacing:.18em;color:#f6d6bd;text-align:right;display:block}
-.footer span{display:block}.footer span+span{font-size:.69cqw;opacity:.82;margin-top:.14cqw}
-body[data-scene="welcome"] #subhead{position:absolute;top:calc(100% + 1.05cqw);width:100%;max-width:none;margin:0}
+.footer{left:auto;right:5%;bottom:5.1%;font:400 1.12cqw/1.3 Spinnaker,sans-serif;letter-spacing:.13em;color:#f9dfc9;text-align:right;display:block;text-shadow:0 .08cqw .36cqw #270a14}
+.footer span{display:block}.footer span+span{font-size:1cqw;opacity:.9;margin-top:.14cqw}
+body:not(.camera) .social .handle{font-size:1.38cqw}
+body[data-scene="starting"] #headline{font-size:19.4cqw}
+body[data-scene="brb"] #headline{font-size:19.6cqw}
+body[data-scene="ending"] #headline{font-size:21cqw}
+body[data-scene="transition"] #headline{font-size:16.25cqw}
+body[data-scene="reel"] #headline{font-size:16.8cqw}
+body[data-scene="reel"] #subhead{max-width:82cqw}
 body[data-scene="countdown"] .art{filter:brightness(.65) saturate(1.25)}
-body[data-scene="countdown"] .message{top:48%;left:2%;width:96%}
-body[data-scene="countdown"] #headline{font:400 var(--timer-size,39cqw)/.85 "Chapel Glass",sans-serif;letter-spacing:0;white-space:nowrap}
-body[data-scene="countdown"] .eyebrow{margin:0 0 1.3cqw;font-size:1cqw;letter-spacing:.38em}
+body[data-scene="countdown"] .message{top:50%;left:3%;width:94%}
+body[data-scene="countdown"] #headline{font:400 var(--timer-size,42.1cqw)/.83 "Chapel Glass",sans-serif;letter-spacing:0;white-space:nowrap}
+body[data-scene="countdown"] .eyebrow{margin:0 0 .6cqw;font-size:2.05cqw;letter-spacing:.16em}
 body[data-scene="countdown"] #subhead{display:none}
-body[data-scene="starting"] #headline,body[data-scene="brb"] #headline,body[data-scene="ending"] #headline,body[data-scene="transition"] #headline{font-size:11cqw}
-body[data-scene="reel"] #headline{font-size:9.6cqw}
-body:is([data-scene="offering"],[data-scene="announcement"]) .message{top:28%}
-body:is([data-scene="offering"],[data-scene="announcement"]) #headline{font-size:6.5cqw}
-body:is([data-scene="offering"],[data-scene="announcement"]) .eyebrow{margin-bottom:.8cqw}
-body[data-scene="offering"] .gifts,body[data-scene="announcement"] .event-list{left:25%;width:50%;top:40%;gap:.8cqw 1.6cqw}
-.gift{background:#2c081ccc;padding:.55cqw .8cqw;border-radius:.55cqw}.gift b{font-family:Spinnaker,sans-serif}
-.event-list article{background:#2c081ccc;padding:.65cqw 1cqw;border-radius:.45cqw}
-body[data-scene="scripture"] .scripture-card{top:47%;left:21%;width:58%;text-align:center;color:#fff4e8;text-shadow:0 .06cqw .8cqw #170410}
-body[data-scene="scripture"] .art,body[data-scene="announcement"] .art,body[data-scene="offering"] .art{filter:brightness(.75)}
+body:is([data-scene="offering"],[data-scene="announcement"]) .message{top:27.5%}
+body:is([data-scene="offering"],[data-scene="announcement"]) .eyebrow{margin-bottom:.55cqw}
+body[data-scene="offering"] #headline{font-size:10.7cqw}
+body[data-scene="announcement"] #headline{font-size:12.3cqw}
+body[data-scene="offering"] .gifts,body[data-scene="announcement"] .event-list{left:11%;width:78%;top:41.5%;gap:.72cqw 1.4cqw}
+.gift{background:#2c081ce6;padding:.7cqw 1.2cqw;border-radius:.55cqw;gap:1.2cqw}
+.gift img{width:6.8cqw;height:6.8cqw;flex:none}
+.gift b{font:400 2.05cqw/1.15 Spinnaker,sans-serif}
+.gift small{font-size:1.48cqw;color:#ffe6d6}
+.event-list article{background:#2c081ce6;padding:.55cqw 1.25cqw;border-radius:.45cqw}
+.event-list b{font-family:Spinnaker,sans-serif;font-size:1.7cqw}
+body[data-scene="announcement"] .event-list b{font-size:2.32cqw;line-height:1.1}
+body[data-scene="announcement"] .event-list small{font-size:1.46cqw;line-height:1.14;letter-spacing:.085em;margin-top:.2cqw}
+body[data-scene="scripture"] .scripture-card{top:48%;left:10%;width:80%;text-align:center;color:#fff4e8;text-shadow:0 .1cqw .65cqw #170410}
+.scripture-card blockquote{font-size:4.65cqw;line-height:1.1}
+.scripture-card blockquote.verse-long{font-size:3.42cqw}
+.scripture-card blockquote.verse-extra-long{font-size:2.6cqw}
+.scripture-card #reference{font-size:1.85cqw;margin-top:1.05cqw}
+body[data-scene="scripture"] .art,body[data-scene="announcement"] .art,body[data-scene="offering"] .art{filter:brightness(.65)}
 .sermon h2,.live-lower-third strong{font-family:"Chapel Glass",Spinnaker,sans-serif;text-transform:uppercase}
 .live-lower-third strong{font-size:2.65cqw;letter-spacing:.02em}
-.sermon h2{font-size:3.65cqw}.event-list b{font-family:Spinnaker,sans-serif;font-size:1.7cqw}
+.sermon h2{font-size:4.3cqw;overflow-wrap:anywhere}
+.sermon small{font-size:1.4cqw}.sermon p{font-size:1.72cqw}
 @keyframes title-light{from{opacity:.18;transform:translateY(.32cqw)}to{opacity:1;transform:none}}
 body:not([data-scene="countdown"]) .message h1{animation:title-light 1.1s ease-out both}
 

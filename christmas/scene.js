@@ -48,7 +48,7 @@ if (sceneName === 'countdown') {
     const pad = (n) => String(n).padStart(2, '0');
     get('headline').textContent = Math.floor(seconds / 60) + ':' + pad(seconds % 60);
     const length = get('headline').textContent.length;
-    get('headline').style.setProperty('--timer-size', Math.min(39, 146 / (length - .25)) + 'cqw');
+    get('headline').style.setProperty('--timer-size', Math.min(42.1, 159 / (length - .25)) + 'cqw');
     if (seconds === 0) {get('eyebrow').textContent = 'Worship begins now'; clearInterval(interval);}
   };
   const interval = setInterval(tick, 250);
