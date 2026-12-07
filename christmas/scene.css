@@ -99,8 +99,6 @@ body[data-scene="scripture"] .art,body[data-scene="announcement"] .art,body[data
 .live-lower-third strong{font-size:2.65cqw;letter-spacing:.02em}
 .sermon h2{font-size:4.3cqw;overflow-wrap:anywhere}
 .sermon small{font-size:1.4cqw}.sermon p{font-size:1.72cqw}
-@keyframes title-light{from{opacity:.18;transform:translateY(.32cqw)}to{opacity:1;transform:none}}
-body:not([data-scene="countdown"]) .message h1{animation:title-light 1.1s ease-out both}
 
 /* Four independent links hang from a single shallow, curved Christmas-light wire. */
 .social{position:absolute;left:5%;bottom:5.4%;display:flex;align-items:center;gap:1.03cqw;color:#ffedda}
@@ -135,7 +133,6 @@ body:not([data-scene="countdown"]) .message h1{animation:title-light 1.1s ease-o
 .social a:hover{filter:brightness(1.23)}
 .social .handle{font:400 1.08cqw/1.32 Spinnaker,Arial,sans-serif;letter-spacing:.04em;text-shadow:0 .06cqw .35cqw #190413}
 body.camera .social{top:5.6%;bottom:auto;left:4.6%;padding:.38cqw .85cqw .45cqw;background:linear-gradient(100deg,#360d20eb,#320c1dd9);border-radius:.45cqw;transform:scale(.78);transform-origin:top left}
-@media(prefers-reduced-motion:reduce){body:not([data-scene="countdown"]) .message h1{animation:none}}
 
 /* The original anniversary seal and steeple share one glass ornament on Live Worship. */
 .anniversary-ornament { display: none; }

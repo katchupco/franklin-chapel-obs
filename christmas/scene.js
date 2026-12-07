@@ -29,26 +29,71 @@ const messages = {
   offering: ['An act of worship', 'Ways to give', '', ''],
   transition: ['Franklin Chapel', 'We believe', 'God.', 'franklinchapel.org']
 };
-function showMessage([label, title, italic, caption]) {
-  get('eyebrow').textContent = label;
-  get('headline').textContent = title;
-  if (italic) {
+function showMessage([label, title, subtitle, caption]) {
+  const heading = get('headline');
+  const line = document.createElement('span');
+  line.className = 'title-line';
+  line.dataset.title = title;
+  line.setAttribute('aria-hidden', 'true');
+  Array.from(title).forEach((character, index) => {
+    const letter = document.createElement('span');
+    letter.className = 'title-letter';
+    letter.textContent = character;
+    letter.style.setProperty('--index', String(index));
+    line.append(letter);
+  });
+  heading.replaceChildren(line);
+  heading.setAttribute('aria-label', [title, subtitle].filter(Boolean).join(' '));
+  if (subtitle) {
     const em = document.createElement('em');
-    em.textContent = italic;
-    get('headline').append(em);
+    em.textContent = subtitle;
+    heading.append(em);
   }
-  get('subhead').textContent = caption;
+  // Fresh spans replay the supporting cues on each announcement-reel change.
+  for (const [id, text] of [['eyebrow', label], ['subhead', caption]]) {
+    const node = get(id);
+    node.replaceChildren();
+    if (text) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      node.append(span);
+    }
+  }
 }
-if (messages[sceneName]) showMessage(messages[sceneName]);
+if (messages[sceneName] && sceneName !== 'countdown') showMessage(messages[sceneName]);
 if (sceneName === 'countdown') {
+  const heading = get('headline');
+  get('eyebrow').textContent = messages.countdown[0];
   const minutes = Number(params.get('minutes') || 5);
   const finish = Date.now() + (Number.isFinite(minutes) && minutes > 0 ? minutes : 5) * 60000;
+  let previous = '';
   const tick = () => {
     const seconds = Math.max(0, Math.ceil((finish - Date.now()) / 1000));
-    const pad = (n) => String(n).padStart(2, '0');
-    get('headline').textContent = Math.floor(seconds / 60) + ':' + pad(seconds % 60);
-    const length = get('headline').textContent.length;
-    get('headline').style.setProperty('--timer-size', Math.min(42.1, 159 / (length - .25)) + 'cqw');
+    const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    if (time === previous) return;
+    // Keep unchanged digits in place, including the colon, when the clock turns.
+    const rebuild = time.length !== previous.length;
+    if (rebuild) {
+      heading.replaceChildren();
+      heading.style.setProperty('--timer-size', Math.min(42.1, 159 / (time.length - .25)) + 'cqw');
+    }
+    Array.from(time).forEach((character, index) => {
+      if (!rebuild && previous[index] === character) return;
+      const slot = document.createElement('span');
+      slot.className = 'timer-digit';
+      slot.setAttribute('aria-hidden', 'true');
+      const number = document.createElement('span');
+      number.textContent = character;
+      slot.append(number);
+      if (rebuild) {
+        heading.append(slot);
+      } else {
+        slot.dataset.from = previous[index];
+        heading.children[index].replaceWith(slot);
+      }
+    });
+    previous = time;
+    heading.setAttribute('aria-label', time);
     if (seconds === 0) {get('eyebrow').textContent = 'Worship begins now'; clearInterval(interval);}
   };
   const interval = setInterval(tick, 250);
