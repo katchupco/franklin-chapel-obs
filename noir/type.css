@@ -1,0 +1,15 @@
+/* Local Latin subsets. See LICENSE.txt for the SIL Open Font Licenses. */
+@font-face{font-family:Chapel;src:url(CormorantGaramond_700Bold.woff) format("woff");font-weight:700}
+@font-face{font-family:Chapel;src:url(CormorantGaramond_400Regular_Italic.woff) format("woff");font-style:italic}
+@font-face{font-family:DM;src:url(DMSans_400Regular.woff) format("woff")}
+@font-face{font-family:DM;src:url(DMSans_700Bold.woff) format("woff");font-weight:700}
+:root{
+  --gold:#f3ce8e;
+  --ivory:#fffaf1;
+  --plum:#1d0b32;
+  --panel:linear-gradient(108deg,#160b24fa,#27123ef7 68%,#492360f5);
+  --foil:linear-gradient(105deg,#ca9150,#ffe8af 39%,#e8b86e 76%,#ffedc0);
+  --serif:Chapel,Georgia,serif;
+  --sans:DM,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1)
+}

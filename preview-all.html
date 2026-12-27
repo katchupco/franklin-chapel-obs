@@ -1,68 +1,255 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Franklin Chapel Cinematic Noir — All Scenes</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#070609;color:#f7f4fa;font-family:Arial,Helvetica,sans-serif}
-    header{max-width:1500px;margin:auto;padding:52px 4% 28px}
-    header span{color:#a94cff;font-size:12px;font-weight:900;letter-spacing:.18em}
-    h1{margin:10px 0 6px;font-size:clamp(34px,5vw,72px);letter-spacing:-.055em}
-    header p{color:#aaa2af}
-    main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;max-width:1500px;margin:auto;padding:20px 4% 80px}
-    article{min-width:0}
-    .meta{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
-    h2{margin:0;font-size:17px;letter-spacing:.04em}
-    a{color:#c992ff;font-size:12px;font-weight:900;letter-spacing:.08em;text-decoration:none}
-    a:hover{color:#fff}
-    .shell{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #33263d;background:linear-gradient(135deg,#16121b,#08070a);box-shadow:0 18px 55px rgba(0,0,0,.3)}
-    iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
-    .live-note{position:absolute;z-index:2;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.18);font-size:clamp(18px,3vw,44px);font-weight:900;letter-spacing:.1em;pointer-events:none}
-    @media(max-width:900px){main{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinematic Noir · Franklin Chapel</title>
+<link rel="stylesheet" href="noir/type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#21182b,transparent 56%),#0e0c12;color:var(--ivory);font:15px var(--sans);min-height:100vh}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;border:none;background:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:hover,a:hover{color:var(--gold)}
+header,main{width:min(93%,1690px);margin:auto}
+header,.title,.actions,footer,.player,.church,.controls,.heading,.tools{display:flex;align-items:center}
+header,.title,footer,.heading{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid #ffffff21;gap:12px}
+.church{gap:6px;letter-spacing:.14em;font-size:14px;text-transform:uppercase;font-weight:700}
+.church img{width:60px;margin-left:-10px}
+.church small{display:block;color:#bcb0c6;font-size:10px;letter-spacing:.21em;margin-top:3px}
+.actions,.controls,.tools{gap:12px}
+.actions a,.tools a,.tool{font-size:14px;color:#e0d8e8;display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border-radius:6px}
+.actions a:hover,.tools a:hover,.tool:hover{background:#ffffff0e;color:var(--gold)}
+.title{padding:26px 0 22px}
+h1{font:700 clamp(42px,4.5vw,78px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+em{color:var(--gold);font-weight:400}
+.mode{display:flex;padding:4px;background:#0e0b12;border:1px solid #ffffff20;border-radius:10px;gap:3px}
+.mode button{display:flex;align-items:center;gap:8px;font-size:14px;padding:9px 14px;border-radius:6px;color:#bcb2c6}
+.mode button[aria-pressed=true]{background:#382945;color:#fff}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+main{padding-bottom:36px}
+#theater{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,23vw,370px);gap:26px}
+.screen{position:relative;isolation:isolate;background:#1b1424;aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #ffffff20,0 14px 36px #07040a45}
+.screen.camera{background:#1b1424 url('assets/2026-pulpit.jpg') center 14%/cover}
+.screen.clear{background:repeating-conic-gradient(#1f1d24 0 25%,#2d2933 0 50%) center/32px 32px}
+.screen:fullscreen{border-radius:0;background-color:black;margin:auto}
+.screen:fullscreen>*{top:50%;left:50%;translate:-50% -50%;transform-origin:center}
+.screen.camera[data-id="02C"]{background:#170f21}
+.screen.camera[data-id="02C"]::before,.screen.camera[data-id="02C"]::after,.screen.camera[data-id="02B"]::before{
+  content:"";position:absolute;z-index:-1;top:13.43%;bottom:5.37%;left:2.08%;width:47.3%;
+  background:url("assets/2026-pulpit.jpg") center/cover
+}
+.screen.camera[data-id="02C"]::after{left:auto;right:2.08%;background-image:url("assets/current-scripture.jpg")}
+.screen.camera[data-id="02B"]::before{inset:15.74% 3.75% auto auto;width:29.7%;height:31.04%;background-image:url("assets/current-scripture.jpg")}
+.screen.camera[data-id="02A"]{background:#170f21}
+.screen.camera[data-id="02A"]::before{
+  content:"";position:absolute;z-index:-1;inset:12.22% 35.22% 3.89% 2.08%;background:url("assets/2026-pulpit.jpg") center/cover
+}
+.screen.camera[data-id="04A"]{background-position:left top;background-size:auto 100%;background-repeat:no-repeat}
+.screen>iframe,.screen>.poster{border:none;position:absolute;inset:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.poster{object-fit:cover}
+aside{position:relative;min-height:0}
+nav{position:absolute;inset:0;display:flex;flex-direction:column;border:1px solid #ffffff1c;border-radius:10px;overflow:hidden;background:#18151d}
+.heading{padding:18px 20px;font-size:17px;font-weight:700;border-bottom:1px solid #ffffff16}
+.heading span{color:#b6abbe;font-size:13px;font-weight:400}
+#list{padding:0 10px 13px;overflow:auto;scrollbar-width:thin;scrollbar-color:#4e405b transparent}
+h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b7a9c2;margin:23px 10px 9px}
+#list button{display:flex;align-items:center;text-align:left;gap:8px;width:100%;padding:13px 11px;border-radius:6px;color:#e2dbe8;font-size:15px}
+#list button:hover{background:#ffffff0a}
+#list button.active{background:#39264b;color:#fff3d7;box-shadow:inset 3px 0 var(--gold)}
+.num{font-size:12px;color:#a99ab6;font-variant-numeric:tabular-nums;min-width:28px}
+.active .num,.active svg{color:var(--gold)}
+#list svg{margin-left:auto;width:15px}
+footer{padding:18px 0 2px;gap:14px;flex-wrap:wrap}
+h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.025em}
+.player{gap:12px}
+.controls{gap:6px}
+.controls button{border:1px solid #ffffff29;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffffff05}
+.controls button:hover{background:#ffffff10}
+#note{margin-top:7px;font-size:13px;color:#baafc5;line-height:1.5}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+#grid button{padding:0;text-align:left;min-width:0}
+#grid .screen{margin-bottom:12px}
+#grid .num{margin-right:10px;color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:1080px){#theater{gap:16px;grid-template-columns:minmax(0,1fr) 265px}.tools{gap:2px}.tool,.tools a{padding:7px}.tools .word{display:none}#list button{font-size:14px}}
+@media(max-width:840px){
+  #theater,#grid{grid-template-columns:1fr}nav{position:static}#list{max-height:47vh}
+  header{padding:12px 0}.actions a{font-size:12px;padding:6px 0}.church{font-size:11px}.church small{font-size:8px}.church img{width:48px}
+  .title{padding:20px 0}.mode span{display:none}.mode button{padding:8px}.player{gap:8px}
+  footer{gap:6px;padding-top:12px}h2{font-size:16px}.controls button{width:31px;height:31px}.tools a,.tool{padding:5px}
+  .actions .wide{display:none}#note{font-size:12px}.heading{padding:13px 18px}
+}
+</style>
 </head>
 <body>
-  <header>
-    <span>FRANKLIN CHAPEL • CINEMATIC NOIR</span>
-    <h1>Complete scene preview.</h1>
-    <p>Open any scene full-size using the link beside its name. <a href="MAIN-OBS-UPDATE-GUIDE.html" style="color:#d9ad63;font-weight:800">Read the Main OBS update guide →</a></p>
-  </header>
-  <main id="gallery"></main>
-  <script>
-    const scenes=[
-      ["00 • Welcome","00-welcome.html"],
-      ["01 • Stream Starting Soon","01-starting-soon.html"],
-      ["01B • Five Minute Countdown","11-five-minute-countdown.html"],
-      ["02 • Live Worship","02-live-worship.html",true],
-      ["02A • Sermon + Presentation","13-sermon-presentation.html",true],
-      ["02B • Picture in Picture","14-picture-in-picture.html",true],
-      ["02C • Split Screen Guest","15-split-screen.html",true],
-      ["03 • Scripture","03-scripture.html"],
-      ["04 • Announcements","04-announcements.html"],
-      ["04A • Camera Announcements","04a-camera-announcements.html",true],
-      ["04C • Narrated Announcement Reel","04c-announcement-reel.html"],
-      ["05 • Offering","05-offering.html"],
-      ["05A • Giving Overlay","05a-giving-overlay.html",true],
-      ["06 • Be Right Back","06-be-right-back.html"],
-      ["07 • Service Ending / Farewell","07-service-ending.html"],
-      ["T • Branded Transition","12-branded-transition.html"]
-    ];
-    const gallery=document.querySelector("#gallery");
-    scenes.forEach(([name,file,isLive])=>{
-      const card=document.createElement("article");
-        const versionedFile=`${file}?v=giving-overlay-1`;
-        card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
-      gallery.append(card);
+<header>
+  <div class="church"><img src="assets/franklin-lower-third-mark.png" alt=""><div>Franklin Chapel<small>A.M.E. Zion Church</small></div></div>
+  <div class="actions"><a href="MAIN-OBS-UPDATE-GUIDE.html" target="_blank" rel="noopener"><span>OBS <span class="wide">setup </span>guide</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<main>
+  <div class="title">
+    <h1>Cinematic <em>Noir</em></h1>
+    <div class="mode">
+      <button id="single" aria-pressed="true" aria-label="Preview"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg><span>Preview</span></button>
+      <button id="all" aria-pressed="false" aria-label="All scenes"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All scenes</span></button>
+    </div>
+  </div>
+  <section id="theater">
+    <div>
+      <div class="screen" id="stage"></div>
+      <footer>
+        <div class="player">
+          <div class="controls">
+            <button id="prev" aria-label="Previous scene" title="Previous scene (←)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button id="next" aria-label="Next scene" title="Next scene (→)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <h2 aria-live="polite"></h2>
+        </div>
+        <div class="tools">
+          <button id="camera" class="tool" title="Toggle sample camera" aria-label="Toggle sample camera" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg></button>
+          <button id="restart" class="tool" title="Replay scene" aria-label="Replay scene"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span class="word">Replay</span></button>
+          <a id="open" target="_blank" rel="noopener" title="Open OBS source" aria-label="Open OBS source"><svg viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5M11 13 21 3m-9 0h9v9"/></svg><span class="word">Open source</span></a>
+          <button id="full" class="tool" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+      </footer>
+      <div id="note"></div>
+    </div>
+    <aside><nav aria-label="Scene library"><div class="heading">Scenes <span id="total"></span></div><div id="list"></div></nav></aside>
+  </section>
+  <section id="grid" hidden></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const groups = [
+  ["Opening",[
+    ["00","Welcome","00-welcome.html"],
+    ["01","Starting soon","01-starting-soon.html"],
+    ["01B","Five-minute countdown","11-five-minute-countdown.html"]
+  ]],
+  ["Worship",[
+    ["02","Live worship","02-live-worship.html",true],
+    ["02A","Sermon + presentation","13-sermon-presentation.html",true],
+    ["02B","Picture in picture","14-picture-in-picture.html",true],
+    ["02C","Split screen","15-split-screen.html",true],
+    ["03","Scripture","03-scripture.html"]
+  ]],
+  ["Church life",[
+    ["04","Announcements","04-announcements.html"],
+    ["04A","Camera announcements","04a-camera-announcements.html",true],
+    ["04C","Announcement reel","04c-announcement-reel.html"],
+    ["05","Offering","05-offering.html"],
+    ["05A","Giving overlay","05a-giving-overlay.html",true]
+  ]],
+  ["Closing",[
+    ["06","Be right back","06-be-right-back.html"],
+    ["07","Farewell","07-service-ending.html"],
+    ["T","Branded transition","12-branded-transition.html"]
+  ]],
+  ["Lower thirds",[
+    ["08","Pastor","08-pastor-lower-third.html",true],
+    ["09","Sermon","09-sermon-lower-third.html",true],
+    ["10","Scripture title","10-scripture-lower-third.html",true]
+  ]]
+];
+const scenes = groups.flatMap(group=>group[1]);
+const buttons = [];
+let current=0, showCamera=true;
+const sample = {
+  "02":"index.html?scene=live&preview=1",
+  "03":"index.html?scene=scripture&verse=Be%20still%2C%20and%20know%20that%20I%20am%20God.&reference=Psalm%2046%3A10&preview=1",
+  "02A":"broadcast-extras.html?layout=sermon&title=Walking%20by%20Faith&speaker=Franklin%20Chapel&preview=1",
+  "09":"index.html?scene=sermonlower&primary=Walking%20by%20Faith&secondary=Franklin%20Chapel",
+  "10":"index.html?scene=scripturelower&primary=Psalm%2046%3A10&secondary=Be%20still%2C%20and%20know%20that%20I%20am%20God."
+};
+const resize = new ResizeObserver(entries=>{
+  for(const {target,contentRect} of entries) if(target.firstElementChild)
+    target.firstElementChild.style.transform='scale('+Math.min(contentRect.width/1920,contentRect.height/1080)+')';
+});
+function mount(box,i) {
+  const [id,name,file,transparent]=scenes[i];
+  box.dataset.id=id;
+  box.className='screen'+(transparent?(showCamera?' camera':' clear'):'');
+  const frame=document.createElement('iframe');
+  frame.title=name;
+  frame.tabIndex=-1;
+  frame.src=sample[id]||file+'?v=noir-arch';
+  box.replaceChildren(frame);
+  resize.unobserve(box);
+  resize.observe(box);
+}
+function select(i) {
+  current=(i+scenes.length)%scenes.length;
+  const [id,name,file,transparent]=scenes[current];
+  document.querySelector('h2').textContent=name;
+  $('open').href=file+'?v=noir-arch';
+  $('camera').hidden=!transparent;
+  $('note').textContent=['1920 × 1080',transparent?(showCamera?'Sample camera · transparent OBS source':'Transparency preview'):'Full screen',sample[id] && id!=='02'?'Sample text':'',id==='04C'?'Muted preview':''].filter(Boolean).join('   ·   ');
+  buttons.forEach((button,j)=>{
+    button.classList.toggle('active',j===current);
+    button.setAttribute('aria-current',String(j===current));
+  });
+  const row=buttons[current],list=$('list');
+  const top=row.getBoundingClientRect().top-list.getBoundingClientRect().top;
+  if(top<0 || top+row.offsetHeight>list.clientHeight) list.scrollTop+=top-list.clientHeight/2;
+  mount($('stage'),current);
+}
+const visible=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(isIntersecting) mount(target,Number(target.dataset.index));
+    else {resize.unobserve(target);target.replaceChildren()}
+  }
+},{rootMargin:'150px'});
+function mode(grid,i=current) {
+  $('all').setAttribute('aria-pressed',grid);
+  $('single').setAttribute('aria-pressed',!grid);
+  $('theater').hidden=grid;
+  $('grid').hidden=!grid;
+  visible.disconnect();
+  for(const box of $('grid').querySelectorAll('.screen'))resize.unobserve(box);
+  $('grid').replaceChildren();
+  if(grid){
+    $('stage').replaceChildren();
+    scenes.forEach(([id,name],index)=>{
+      const card=document.createElement('button');
+      card.innerHTML='<div class="screen"></div><span class="num">'+id+'</span>'+name;
+      const box=card.firstChild;
+      box.dataset.index=index;
+      card.onclick=()=>mode(false,index);
+      $('grid').append(card);
+      visible.observe(box);
     });
-    const resize=()=>{
-      document.querySelectorAll(".shell").forEach(shell=>{
-        shell.querySelector("iframe").style.transform=`scale(${shell.clientWidth/1920})`;
-      });
-    };
-    new ResizeObserver(resize).observe(gallery);
-    resize();
-  </script>
+  } else select(i);
+  window.scrollTo(0,0);
+}
+for(const [label,items] of groups){
+  const title=document.createElement('h3');
+  title.textContent=label;
+  $('list').append(title);
+  for(const [id,name] of items){
+    const index=buttons.length,button=document.createElement('button');
+    button.innerHTML='<span class="num">'+id+'</span>'+name;
+    button.onclick=()=>select(index);
+    buttons.push(button);
+    $('list').append(button);
+  }
+}
+$('total').textContent=scenes.length+' total';
+$('single').onclick=()=>mode(false);
+$('all').onclick=()=>mode(true);
+$('prev').onclick=()=>select(current-1);
+$('next').onclick=()=>select(current+1);
+$('restart').onclick=()=>select(current);
+$('camera').onclick=()=>{showCamera=!showCamera;$('camera').setAttribute('aria-pressed',showCamera);select(current)};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=()=> $('stage').requestFullscreen();
+addEventListener('keydown',event=>{
+  if(!$('grid').hidden || event.altKey || event.ctrlKey || event.metaKey)return;
+  if(event.key==='ArrowRight') select(current+1);
+  if(event.key==='ArrowLeft') select(current-1);
+});
+select(0);
+</script>
 </body>
 </html>

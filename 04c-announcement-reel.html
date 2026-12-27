@@ -1,7 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090e"><title>Franklin Chapel — Sunday October 25 Announcements</title><link rel="stylesheet" href="sanctuary-reel.css?v=20261025fullscreen"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090e"><title>Franklin Chapel — Church Announcements</title><link rel="stylesheet" href="sanctuary-reel.css?v=20261025fullscreen">
+<link rel="stylesheet" href="noir/type.css">
+<style>
+.reel-title{
+  position:absolute;inset:0;display:grid;place-content:center;justify-items:center;
+  background:radial-gradient(ellipse at 50% 65%,#532373,#200c36 60%,#10091e);
+  font:700 1.5vw var(--sans);letter-spacing:.25em;color:var(--gold);text-transform:uppercase
+}
+.reel-title::before{content:"";position:absolute;inset:9% 26% -35%;border-radius:50vw 50vw 0 0;border:2px solid #f2cf8a99;box-shadow:0 0 0 .59vw #331c48,0 0 0 .66vw #e9be7870;mask-image:linear-gradient(black 25%,transparent 65%)}
+.reel-title img{width:16vw;margin-bottom:1.5vw}
+.reel-title strong{position:relative;font:700 9vw/1.1 var(--serif);letter-spacing:-.04em;text-transform:none;color:var(--ivory)}
+.reel-title em{color:var(--gold);font-weight:400}
+#startButton{background:var(--panel);border:1px solid var(--gold);color:var(--ivory)}
+</style></head>
 <body><main class="screen" aria-label="Franklin Chapel sanctuary announcement reel">
-<video id="reel" preload="auto" playsinline autoplay poster="assets/sanctuary-reel-2026-10-25-fullscreen/cover.jpg" aria-label="Church announcements"></video>
+<video id="reel" preload="auto" playsinline autoplay aria-label="Church announcements"></video>
+<div class="reel-title" aria-hidden="true">
+  <img src="assets/franklin-lower-third-mark.png" alt="">
+  Franklin Chapel
+  <strong>Church <em>news.</em></strong>
+</div>
+<script>
+  document.getElementById("reel").addEventListener("playing", () => {
+    document.querySelector(".reel-title").hidden = true;
+  }, {once:true});
+</script>
 <div class="start-layer" id="startLayer" hidden><button id="startButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span>Start announcements</span></button><p>Worship. Community. Connection.</p></div>
 <div class="error-layer" id="errorLayer" hidden><p>Announcements are temporarily unavailable.</p><button id="retryButton" type="button">Try again</button></div>
 <div class="controls" id="controls" hidden aria-label="Reel controls"><button id="pauseButton" type="button">Pause</button><button id="soundButton" type="button">Mute</button><button id="nextButton" type="button">Next</button><button id="fullscreenButton" type="button">Full screen</button></div>

@@ -1,0 +1,215 @@
+/* One rem is 1% of the 16:9 broadcast canvas. */
+*{box-sizing:border-box}
+html{font-size:min(1vw,1.777778vh)}
+body{margin:0;overflow:hidden;background:transparent;color:var(--ivory);font:1rem var(--sans)}
+.scene{position:relative;isolation:isolate;width:100rem;height:56.25rem;overflow:hidden;margin:auto}
+.scene>*{display:none;position:absolute}
+body:is([data-scene=welcome],[data-scene=ending],[data-scene=brb],[data-scene=starting],[data-scene=countdown],[data-scene=scripture],[data-scene=announcement],[data-scene=offering]):not([data-layout=camera]) :is(.broadcast-bg,.wash,.scene-photo,.arch,.topbar){display:block}
+body:is([data-scene=welcome],[data-scene=ending],[data-scene=brb],[data-scene=starting],[data-scene=announcement],[data-scene=offering]) .message{display:block}
+.broadcast-bg,.wash,.scene-photo,.scene-video,.starting-gallery{inset:0;width:100%;height:100%}
+.broadcast-bg{
+  background:radial-gradient(ellipse at 76% 43%,#975aa6 0,#502276 24%,transparent 56%),
+    radial-gradient(ellipse at 10% 104%,#422061,transparent 47%),#10091e
+}
+.scene-photo,.scene-video,.starting-gallery{
+  inset:0 0 0 auto;width:55%;object-fit:cover;background:center/cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 28%);animation:drift 22s ease-in-out infinite alternate
+}
+[data-scene=scripture] .scene-photo,[data-scene=brb] .scene-photo{background-image:url(../assets/current-scripture.jpg)}
+[data-scene=offering] .scene-photo{background-image:url(../assets/offering-real-2026.jpg);background-position:center 24%}
+[data-scene=announcement] .scene-photo{background-image:url(../assets/current-gallery-fellowship.jpg)}
+.playing[data-media=video] .scene-video{display:block;z-index:1}
+[data-scene=welcome].playing .scene-video{opacity:.18;mix-blend-mode:luminosity}
+[data-scene=welcome] .scene-photo,[data-scene=ending] .scene-photo{
+  z-index:3;inset:auto -11.75% 0 auto;width:78%;height:92%;
+  background:url(../assets/first-family-2026-farewell.png) center bottom/contain no-repeat;
+  animation:portrait 1.6s var(--ease) both;mask-image:linear-gradient(#000 79%,#0009 94%,transparent);
+}
+[data-scene=starting] .starting-gallery,[data-scene=countdown] .starting-gallery{display:block;overflow:hidden;animation:none}
+.starting-gallery figure{position:absolute;inset:0;margin:0;opacity:0;animation:gallery 56s infinite both}
+.starting-gallery figure:nth-child(1){animation-delay:-2s}
+.starting-gallery figure:nth-child(2){animation-delay:6s}
+.starting-gallery figure:nth-child(3){animation-delay:14s}
+.starting-gallery figure:nth-child(4){animation-delay:22s}
+.starting-gallery figure:nth-child(5){animation-delay:30s}
+.starting-gallery figure:nth-child(6){animation-delay:38s}
+.starting-gallery figure:nth-child(7){animation-delay:46s}
+.starting-gallery img{width:100%;height:100%;object-fit:cover;animation:drift 16s ease-in-out infinite alternate}
+.wash{
+  z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,#100720 0,transparent 20%),
+    radial-gradient(ellipse at 73% 53%,transparent 23%,#21093988 54%,transparent 75%),
+    linear-gradient(95deg,#10091e 0%,#1d0b32ed 31%,#240d3acf 44%,#37125028 66%,#310d4325 80%,#210e38a6);
+}
+.wash::before,.wash::after{content:"";position:absolute;inset:0}
+.wash::before{
+  background:radial-gradient(ellipse at 5% 87%,#6e329366,transparent 46%),
+    linear-gradient(118deg,transparent 8%,#9866e00a 12%,#cf9efc12 15%,transparent 15.1% 17%,#d296ff09 17.1%,transparent 29%);
+  animation:light 12s ease-in-out infinite alternate
+}
+.wash::after{
+  background:repeating-conic-gradient(from -22deg at 73% 48%,#ffe2b04a 0 .085deg,transparent .1deg 3.75deg);
+  mask-image:radial-gradient(ellipse 33rem 33rem at 73% 48%,transparent 59%,#000 69%,transparent 100%);
+}
+.arch{
+  z-index:2;left:51.5%;top:6.6%;width:43%;height:97%;border-radius:24rem 24rem 0 0;
+  border:.105rem solid #edc580cc;border-bottom:none;
+  box-shadow:0 0 0 .54rem #290c4144,0 0 0 .59rem #efc88d80,0 0 0 2rem #290c413b,0 0 0 2.06rem #e3bb7b42,inset 0 0 3rem #240d36ae;
+  mask-image:linear-gradient(#000 55%,transparent 91%);mask-clip:no-clip;animation:arch-in 1.6s var(--ease) both
+}
+.arch i{position:absolute;width:1.9rem;height:2.6rem;left:50%;top:0;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .45rem #ffcc80)}
+.arch i::before{content:"";display:block;width:100%;height:100%;clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);background:#fff3c6;animation:glint 4s ease-in-out infinite alternate}
+.arch i:nth-child(2){left:0;top:21.5rem;scale:.64;transform-origin:0 0}
+.arch i:nth-child(3){left:100%;top:21.5rem;scale:.64;transform-origin:0 0}
+.scene::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(transparent 76%,#10071fcb)}
+body:is([data-scene=live],[data-scene=lowerthird],[data-scene=sermonlower],[data-scene=scripturelower],[data-layout=camera]) .scene::after{display:none}
+
+/* Church signature and titles */
+.scene .brand{display:flex;z-index:5;top:6.5%;left:5%;align-items:center;gap:.6rem}
+body:is([data-scene=lowerthird],[data-scene=scripturelower],[data-scene=sermonlower],[data-layout=camera]) .scene .brand{display:none}
+.site-logo{width:6.8rem;height:4.7rem;object-fit:contain}
+.brand strong,.brand span{display:block}
+.brand strong{font:700 1.52rem/1.15 var(--sans);letter-spacing:.13em}
+.brand span{margin-top:.3rem;color:#e1d4e9;letter-spacing:.25em;font:700 .84rem var(--sans)}
+.topbar{bottom:7.1%;right:6.5%;z-index:5;font-weight:700;font-size:1.04rem;letter-spacing:.28em;color:#fff4dc;text-shadow:0 1px 8px #150723}
+.topbar::before,.eyebrow::before,.countdown span::before,.scripture-card>span::before{
+  content:"";display:inline-block;vertical-align:middle;width:3.4rem;height:.11rem;margin-right:1.1rem;background:var(--foil)
+}
+.message,.countdown,.scripture-card{z-index:5;left:6.6%;top:26%;width:47%}
+.eyebrow,.countdown span,.scripture-card>span{
+  color:var(--gold);text-transform:uppercase;font:700 1.16rem var(--sans);letter-spacing:.3em;
+  animation:rise .8s var(--ease) both
+}
+.message h1{
+  margin:1.4rem 0 2.6rem -.38rem;letter-spacing:-.052em;font:700 10.7rem/.84 var(--serif);
+  animation:rise 1s .12s var(--ease) both
+}
+.message em{
+  display:block;width:fit-content;padding-right:.12em;
+  font:italic 400 1.12em/.87 var(--serif);letter-spacing:-.055em;
+  color:var(--gold);background:var(--foil);background-clip:text;-webkit-text-fill-color:transparent;
+  animation:rise 1s .24s var(--ease) both
+}
+.message p{
+  margin:0;font-weight:700;font-size:1.19rem;letter-spacing:.14em;text-transform:uppercase;
+  word-spacing:.12em;color:#ede4f2;animation:rise 1s .4s var(--ease) both
+}
+[data-scene=welcome] .social-strip{display:flex;align-items:center;gap:1.1rem;left:6.6%;bottom:6.65%;z-index:5;animation:rise .8s .52s var(--ease) both}
+.social-icons{display:flex;gap:.88rem;padding-right:1.15rem;border-right:1px solid #f1daab66}
+.social-icons svg{width:1.55rem;height:1.55rem;fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.social-icons .fill{fill:var(--gold);stroke:none}
+.social-strip span{display:none}
+.social-strip strong{font-size:1.1rem;letter-spacing:.08em}
+[data-scene=brb] h1{font-size:9rem}
+[data-scene=ending] .message{top:23%}
+[data-scene=ending] h1{font-size:8.4rem;margin-bottom:2rem}
+[data-scene=ending] h1 em{font-size:.88em;line-height:.93}
+[data-scene=ending] .farewell-signature{display:block;left:6.6%;bottom:6%;z-index:5;font:italic 1.85rem var(--serif);color:var(--gold)}
+.farewell-hearts{display:none}
+[data-scene=countdown] .countdown{display:block;top:29%;width:43%}
+.countdown strong{
+  display:block;position:relative;width:fit-content;padding-bottom:1.5rem;margin:1rem 0 1.7rem;
+  font:700 14.6rem/1 var(--sans);letter-spacing:-.07em;font-variant-numeric:tabular-nums
+}
+.countdown strong::before,.countdown strong::after{content:"";position:absolute;inset:auto 0 0;height:.19rem;background:#ffffff38}
+.countdown strong::after{background:var(--foil);transform-origin:left;transform:scaleX(var(--remaining));transition:transform 1s linear}
+.countdown p{margin:0;font-size:1.43rem;letter-spacing:.045em;line-height:1.42;text-wrap:balance}
+[data-scene=scripture] .scripture-card{display:flex;top:21%;height:61%;flex-direction:column;justify-content:center;align-items:flex-start}
+.scripture-card blockquote{margin:1.6rem 0 0;font:700 4.4rem/1.05 var(--serif);overflow-wrap:anywhere;text-wrap:pretty}
+.scripture-card strong{margin-top:1.4rem;color:var(--gold);font:italic 3.5rem/1 var(--serif)}
+.scripture-card [hidden]+strong{font:700 7rem/1 var(--serif);color:var(--ivory)}
+
+/* Calendar and giving */
+body:is([data-scene=offering],[data-scene=announcement]) .topbar{top:9.25%;bottom:auto}
+body:is([data-scene=offering],[data-scene=announcement]) .message{top:21%;width:86%}
+body:is([data-scene=offering],[data-scene=announcement]) h1{font-size:5.8rem;margin:1.2rem 0 1.6rem -.2rem}
+body:is([data-scene=offering],[data-scene=announcement]) h1 em{display:inline;font-size:1em;letter-spacing:-.045em}
+body:is([data-scene=offering],[data-scene=announcement]) .wash{background:linear-gradient(0deg,#10091e,transparent),linear-gradient(96deg,#190e2c 12%,#34154ef5 35%,#35104bba 64%,#16092933)}
+[data-scene=offering] .giving-options,[data-scene=announcement] .events{
+  z-index:5;inset:auto 6.6% 7%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem
+}
+[data-scene=announcement] .events{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{
+  min-width:0;padding:1.5rem 1rem;text-align:center;border:1px solid #f6d2934d;border-top:.15rem solid var(--gold);
+  background:var(--panel);box-shadow:0 1rem 2rem #1209224d;animation:rise .9s .22s var(--ease) both
+}
+article:nth-child(2){animation-delay:.32s}
+article:nth-child(3){animation-delay:.42s}
+article:nth-child(4){animation-delay:.52s}
+.giving-qr{width:12rem;height:12rem;padding:.28rem;margin:0 auto 1.12rem;background:white}
+.giving-qr>img{width:100%;height:100%;image-rendering:pixelated}
+.giving-brand{display:none}
+.giving-options article span:not(.giving-brand){font:700 1.14rem var(--sans);color:var(--gold);letter-spacing:.14em}
+article strong{display:block;margin-top:.35rem;font-size:1.4rem}
+article p{font-size:.96rem;color:#e2d9ed;margin:.45rem 0 0;letter-spacing:.03em}
+.events article{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:21rem;justify-content:flex-end;padding:2rem;overflow-wrap:anywhere}
+.events article:only-child{grid-column:1/-1}
+.events span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font:700 3rem/1 var(--serif);margin-bottom:auto}
+.events strong{color:var(--gold);margin-top:1.2rem;font-size:1.4rem}
+.events p{font-size:1.1rem;margin-top:.8rem;max-height:3.1em;overflow:hidden}
+[data-layout=camera] .scene{background:linear-gradient(90deg,transparent 50%,#170b24 66%)}
+[data-layout=camera] .scene .message{top:9%;left:59%;width:39%}
+[data-layout=camera] .message h1{font-size:4.4rem}
+[data-layout=camera] .message h1 em{display:block}
+[data-layout=camera] .message p{display:none}
+[data-layout=camera] .scene .events{inset:34% 5% 7% 59%;display:flex;flex-direction:column;gap:.6rem}
+[data-layout=camera] article{min-height:0;flex:1;padding:.9rem 1.3rem;justify-content:center}
+[data-layout=camera] .events span{font-size:2.1rem;margin:0}
+[data-layout=camera] .events strong,[data-layout=camera] .events p{margin-top:.24rem}
+[data-layout=camera] .camera-event{position:absolute;inset:0;opacity:0;animation:none;padding:0;transition:opacity .65s;overflow:hidden}
+.camera-event.active{opacity:1}
+.camera-event figure{width:100%;margin:0;height:50%}
+.camera-event img{width:100%;height:100%;object-fit:contain}
+.event-copy{padding:1rem 1.4rem;width:100%}
+
+/* Transparent camera graphics. The two live titles share a vertical stack. */
+[data-scene=live] .brand{padding:.3rem 1.7rem .3rem .1rem;background:var(--panel);border-left:.18rem solid var(--gold)}
+[data-scene=live] .brand strong{font-size:1.22rem}
+[data-scene=live] .brand span{font-size:.7rem}
+[data-scene=live] .site-logo{width:5.5rem;height:3.9rem}
+[data-scene=live] .topbar{display:block;top:6.5%;bottom:auto;right:5%;padding:.76rem 1.2rem;background:var(--panel);font-size:.94rem}
+[data-scene=live] .anniversary-badge{
+  display:block;right:4.8%;bottom:6%;width:7.8rem;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(#4c275cce,#14091fd9);box-shadow:0 0 0 .09rem var(--gold),0 .4rem 1.6rem #170e2166
+}
+.anniversary-badge::after{content:"";position:absolute;inset:-.44rem;border-radius:50%;border:1px solid #ffe1a476;border-top:.15rem solid var(--gold);animation:orbit 15s linear infinite}
+.badge-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+.badge-church,.show-church-mark .badge-150{opacity:0}
+.show-church-mark .badge-church{opacity:1}
+body:is([data-scene=lowerthird],[data-scene=sermonlower],[data-scene=scripturelower]) .lower-third-only,
+[data-scene=live] :is(.live-lower-third,.live-scripture-overlay){
+  left:5%;bottom:7%;width:fit-content;max-width:78%;min-width:49%;display:flex;align-items:center;gap:1rem;
+  background:var(--panel);padding:1.18rem 3rem 1.32rem 1.4rem;
+  border-left:.32rem solid var(--gold);border-bottom:1px solid #e7c89775;
+  box-shadow:0 1rem 2rem #12082044;animation:slide .82s var(--ease) both
+}
+.lower-third-only img{width:8rem;height:6.4rem;object-fit:contain;margin-left:-.7rem}
+.lt-copy{padding-left:1.6rem;border-left:1px solid #edc88a55}
+.belief-stack,.live-lt-pencil{display:none}
+:is(.lt-copy,.live-lt-copy,.live-scripture-copy) span{font-weight:700;letter-spacing:.23em;color:var(--gold);font-size:1.08rem}
+:is(.lt-copy,.live-lt-copy) strong{display:block;margin:.24rem 0 .45rem;font:700 3.25rem/1.02 var(--serif);overflow-wrap:anywhere}
+:is(.lt-copy,.live-lt-copy) small{display:block;font-size:1.22rem;letter-spacing:.06em;color:#ece4f4}
+[data-scene=scripturelower] small{font-size:1.65rem;letter-spacing:0}
+[data-scene=live] .scene :is(.live-lower-third,.live-scripture-overlay){animation:none;opacity:0;transform:translateY(1rem);transition:opacity .34s,transform .5s var(--ease),bottom .4s var(--ease)}
+[data-scene=live] .scene .show{opacity:1;transform:none}
+[data-scene=live].live-overlays-stacked .live-scripture-overlay{bottom:calc(7% + var(--lower-height,12rem) + .85rem)}
+.live-scripture-overlay>strong{min-width:11rem;max-width:18rem;flex-shrink:0;font-size:1.55rem;text-align:center;color:var(--gold)}
+.live-scripture-copy{padding-right:1.5rem;border-right:1px solid #f0c48a6b}
+.live-scripture-copy blockquote{margin:.45rem 0 0;font:700 2.26rem/1.1 var(--serif)}
+.live-scripture-copy .long{font-size:1.95rem}
+.live-scripture-copy .extra-long{font-size:1.66rem}
+
+@keyframes rise{from{opacity:0;transform:translateY(1.4rem)}}
+@keyframes slide{from{opacity:0;transform:translateX(-3rem)}}
+@keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.085)}}
+@keyframes portrait{from{opacity:0;transform:translateY(1.5rem) scale(1.035)}}
+@keyframes gallery{0%,18%,100%{opacity:0}3%,14.29%{opacity:1}}
+@keyframes glint{from{opacity:.55;transform:scale(.72)}to{opacity:1;transform:scale(1.1)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes arch-in{from{opacity:0;transform:translateY(2rem)}}
+@keyframes light{to{transform:translateX(4%) scale(1.12);opacity:.6}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .starting-gallery figure:first-child{opacity:1}
+  .playing[data-media=video] .scene-video{display:none}
+}

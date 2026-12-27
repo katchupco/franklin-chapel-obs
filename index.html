@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="styles.css?v=lowerthird-tv-scale-1">
   <link rel="stylesheet" href="cinematic-noir.css?v=cinematic-light-leak-1">
   <link rel="stylesheet" href="back-to-school-theme.css?v=22">
+  <link rel="stylesheet" href="noir/type.css" disabled>
+  <link rel="stylesheet" href="noir/scenes.css" disabled>
+  <script>
+    const noir = !["b2s", "classic"].includes(new URLSearchParams(location.search).get("theme"));
+    for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) {
+      sheet.disabled = noir !== sheet.getAttribute("href").startsWith("noir/");
+    }
+  </script>
 </head>
 <body>
   <main id="scene" class="scene">
@@ -15,18 +23,11 @@
       <i></i><i></i><i></i>
     </div>
     <video id="sceneVideo" class="scene-video" autoplay muted loop playsinline aria-hidden="true"></video>
-    <div class="starting-gallery" aria-hidden="true">
-      <figure><img src="assets/current-scripture.jpg" alt=""></figure>
-      <figure><img src="assets/current-offering.jpg" alt=""></figure>
-      <figure><img src="assets/current-outside.jpg" alt=""></figure>
-      <figure><img src="assets/current-newbigzo.png" alt=""></figure>
-      <figure><img src="assets/current-gallery-fellowship.jpg" alt=""></figure>
-      <figure><img src="assets/current-gallery-sanctuary.jpg" alt=""></figure>
-      <figure><img src="assets/current-gallery-tea.jpg" alt=""></figure>
-    </div>
+    <div class="starting-gallery" aria-hidden="true"></div>
     <div class="scene-photo" aria-hidden="true"></div>
     <div class="worship-atmosphere" aria-hidden="true"><b></b></div>
     <div class="b2s-graphics" aria-hidden="true"><i class="locker-vents"></i><i class="pencil-stroke"></i><i class="school-bus"></i><i class="yearbook-frame"></i><span>BACK 2 SCHOOL</span></div>
+    <div hidden class="arch" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wash" aria-hidden="true"></div>
     <div class="topbar" id="topbar">WE BELIEVE GOD</div>
 
@@ -242,7 +243,8 @@
       brb: "assets/obs-brb.mov"
     };
     const sceneVideo = document.getElementById("sceneVideo");
-    if (sceneVideos[sceneName] && !isB2S) {
+    if (sceneVideos[sceneName] && !isB2S && document.body.dataset.layout !== "camera") {
+      sceneVideo.addEventListener("playing", () => document.body.classList.add("playing"));
       sceneVideo.src = sceneVideos[sceneName];
       sceneVideo.muted = true;
       document.body.dataset.media = "video";
@@ -283,6 +285,16 @@
       live: ["", "", ""],
       scripture: ["", "", ""]
     };
+    if (noir) {
+      Object.assign(content, {
+        welcome: ["You belong here", "Welcome<em>Home.</em>", "Worship  •  Grow  •  Serve  •  Believe"],
+        starting: ["Prepare your heart", "Starting<em>Soon.</em>", "Sunday worship  •  10:00 AM"],
+        brb: ["A brief pause", "We’ll be<em>right back.</em>", "Worship will continue shortly"],
+        ending: ["Until we meet again", "Thank you<em>for worshiping<br>with us.</em>", "See you next Sunday  •  10:00 AM"],
+        announcement: ["Life at Franklin Chapel", "What’s <em>happening.</em>", "Mark your calendar"],
+        offering: ["An act of worship", "Thank you for <em>your generosity.</em>", "FranklinChapel.org/give"]
+      });
+    }
     const selected = content[sceneName] || content.starting;
     document.getElementById("eyebrow").textContent = selected[0];
     document.getElementById("headline").innerHTML = selected[1];
@@ -299,10 +311,25 @@
     }
     const fitScripture = () => {
       const verse = document.getElementById("verse");
+      if (noir) {
+        verse.hidden = /^scripture text goes here[.]?$/i.test(verse.textContent.trim());
+        if (!verse.hidden) {
+          verse.style.removeProperty("font-size");
+          let size = 4.4;
+          while (verse.offsetHeight > document.getElementById("scene").offsetHeight * .44 && size > 1.3) {
+            size -= .1;
+            verse.style.fontSize = size + "rem";
+          }
+        }
+      }
       verse.classList.toggle("verse-long", verse.textContent.length > 150);
       verse.classList.toggle("verse-extra-long", verse.textContent.length > 260);
     };
     fitScripture();
+    if (noir && sceneName === "scripture") {
+      document.fonts.ready.then(fitScripture);
+      window.addEventListener("resize", fitScripture);
+    }
 
     const lowerThirds = {
       lowerthird: ["SENIOR PASTOR", "PASTOR / SPEAKER", "FRANKLIN CHAPEL AME ZION CHURCH"],
@@ -328,7 +355,7 @@
       scheduleBadgeSwap();
     }
 
-    if (sceneName === "scripture" && "BroadcastChannel" in window) {
+    if (sceneName === "scripture" && !params.has("preview") && "BroadcastChannel" in window) {
       const scriptureBus = new BroadcastChannel("franklin-chapel-scripture-v1");
       scriptureBus.addEventListener("message", event => {
         if (!["update","show"].includes(event.data?.action)) return;
@@ -339,12 +366,15 @@
       scriptureBus.postMessage({action:"requestCurrent",sentAt:Date.now()});
     }
 
-    if (sceneName === "live") {
+    if (sceneName === "live" && !params.has("preview")) {
       const lowerChannel = "franklin-chapel-lower-thirds-v1";
       const lowerStorage = "franklin-chapel-lower-third-command-v1";
       const scriptureChannel = "franklin-chapel-scripture-v1";
       const scriptureStorage = "franklin-chapel-scripture-command-v1";
       const liveLower = document.querySelector(".live-lower-third");
+      if (noir) new ResizeObserver(() => {
+        document.body.style.setProperty("--lower-height", liveLower.offsetHeight + "px");
+      }).observe(liveLower);
       const liveScripture = document.querySelector(".live-scripture-overlay");
       let lowerSentAt = 0;
       let scriptureSentAt = 0;
@@ -461,6 +491,7 @@
         const remaining = Math.max(0, Math.ceil((finishAt - Date.now()) / 1000));
         const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
         const seconds = String(remaining % 60).padStart(2, "0");
+        timer.style.setProperty("--remaining", remaining / (requestedMinutes * 60));
         timer.textContent = `${minutes}:${seconds}`;
         if (remaining === 0) {
           label.textContent = "WORSHIP BEGINS NOW";
@@ -491,13 +522,28 @@
       return `${day} • ${time}`;
     };
     let eventRotationTimer;
+    const escapeMarkup = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const eventMarkup = (event, index) => {
       const venue = decodeText(event.venue?.venue || "FRANKLIN CHAPEL AME ZION");
       const image = event.image?.sizes?.medium_large?.url || event.image?.sizes?.medium?.url || event.image?.url || "";
       return `<article class="camera-event${index === 0 ? " active" : ""}">
-        ${image ? `<figure><img src="${image}" alt=""></figure>` : ""}
-        <div class="event-copy"><span>${decodeText(event.title)}</span><strong>${formatEventDate(event)}</strong><p>${venue}</p></div>
+        ${image ? `<figure><img src="${escapeMarkup(image)}" alt=""></figure>` : ""}
+        <div class="event-copy"><span>${escapeMarkup(decodeText(event.title))}</span><strong>${formatEventDate(event)}</strong><p>${escapeMarkup(venue)}</p></div>
       </article>`;
+    };
+    if (noir && sceneName === "announcement") {
+      // Avoid showing dates from a past service while the calendar loads or is unavailable.
+      document.getElementById("events").innerHTML = `
+        <article><span>Sunday worship</span><strong>10:00 AM</strong><p>Franklin Chapel A.M.E. Zion Church</p></article>
+        <article><span>Church calendar</span><strong>FranklinChapel.org</strong><p>Find upcoming events online</p></article>
+        <article><span>Stay connected</span><strong>@FranklinChapelNC</strong><p>Follow us for ministry updates</p></article>`;
+    }
+    const fallbackEvents = document.getElementById("events").innerHTML;
+    const resetEvents = () => {
+      if (!noir) return;
+      clearInterval(eventRotationTimer);
+      document.getElementById("events").innerHTML = fallbackEvents;
     };
     const refreshEvents = async () => {
       if (sceneName !== "announcement") return;
@@ -515,7 +561,7 @@
         const response = await fetch(url, {cache: "no-store"});
         if (!response.ok) throw new Error("Event feed unavailable");
         const data = await response.json();
-        if (!data.events?.length) return;
+        if (!data.events?.length) return resetEvents();
         const eventRoot = document.getElementById("events");
         clearInterval(eventRotationTimer);
         if (cameraLayout) {
@@ -533,9 +579,10 @@
         }
         eventRoot.innerHTML = data.events.slice(0, 3).map(event => {
           const venue = decodeText(event.venue?.venue || "FRANKLIN CHAPEL AME ZION");
-          return `<article><span>${decodeText(event.title)}</span><strong>${formatEventDate(event)}</strong><p>${venue}</p></article>`;
+          return `<article><span>${escapeMarkup(decodeText(event.title))}</span><strong>${formatEventDate(event)}</strong><p>${escapeMarkup(venue)}</p></article>`;
         }).join("");
       } catch (error) {
+        resetEvents();
         console.info("Using the built-in event fallback.");
       }
     };

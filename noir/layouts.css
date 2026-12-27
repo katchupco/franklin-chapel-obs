@@ -1,0 +1,50 @@
+/* Retain the existing 1080p camera rectangles and OBS crop coordinates. */
+body{font-family:var(--sans);--violet:var(--gold);--purple:#67358b}
+header{padding:0 1.4vw 0 .5vw;background:var(--panel);border:0;border-bottom:2px solid #f0cc8c95}
+header>img{width:4.8vw;filter:none}
+header strong{font-size:1.17vw}
+header span{font-size:.7vw}
+header>b{font-size:1vw;letter-spacing:.2em;color:var(--gold)}
+.anniversary{filter:drop-shadow(0 3px 9px #170920cc);width:6.4vw}
+.camera-window,.main-camera,.guest-camera,.split-layout>div,.pip-layout .guest-camera{background:transparent;border-color:#f4d3929e}
+.camera-window span,.main-camera span{display:none}
+.guest-camera span,.split-layout span{
+  font-size:1.18vw;letter-spacing:.085em;padding:.75vw 1.35vw;
+  border-left:.2vw solid var(--gold);background:var(--panel)
+}
+.sermon-layout aside{background:radial-gradient(ellipse at 100% 100%,#653882,transparent 63%),var(--panel);border-color:#e6c29066}
+.sermon-layout aside::after{border:1px solid #f3ce8e88;box-shadow:0 0 0 15px #f3ce8e12,0 0 0 38px #f3ce8e0d}
+.sermon-layout aside.hidden{animation:none}
+.sermon-layout aside small{font-size:1.15vw}
+.sermon-layout aside h1{font:700 4.3vw/.98 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere;margin:1.6vw 0}
+.sermon-layout aside p{font-size:1.27vw;color:var(--ivory)}
+body[data-layout=transition] .transition-panels{background:radial-gradient(ellipse at 50% 68%,#562675,#231136 54%,#0d0716)}
+.transition-panels::before{
+  content:"";position:absolute;inset:9% 26% -36%;border-radius:50vw 50vw 0 0;
+  border:2px solid #ffd891a3;box-shadow:0 0 0 .65vw #160e2411,0 0 0 .71vw #edd09164,0 0 0 2.2vw #ffda9809;
+  mask-image:linear-gradient(black 28%,transparent 72%)
+}
+.transition-panels i{background:linear-gradient(112deg,transparent 26%,#fae0af 26.1%,#3e195c 26.4%,#10091e 56%,transparent 56.15%)}
+.transition-copy img{width:15vw;height:11vw;filter:drop-shadow(0 0 2vw #c08ee86b)}
+.transition-copy small{font-size:1.35vw;color:var(--gold);margin-top:1vw}
+.transition-copy strong{font:700 5.65vw/1.12 var(--serif);letter-spacing:-.035em;margin-top:1.2vw}
+.transition-url{border:0;min-width:0;box-shadow:none;padding:0;background:none;font-size:1.35vw;color:var(--gold)}
+.transition-url b{width:auto;border:none;animation:none}
+.transition-url::before,.transition-url::after,.transition-cursor{display:none}
+.giving-overlay{width:87vw;--gold:#f3ce8e;--purple:#693c8e}
+.giving-heading,.giving-methods{border-radius:0;background:var(--panel);border-color:#f0d4a466}
+.giving-heading{margin:0;min-height:4.8vw;width:56%;padding:.45vw 1.5vw .45vw .45vw;grid-template-columns:5.2vw auto 1fr;border-left:.29vw solid var(--gold)}
+.giving-heading-copy strong{font:700 1.95vw/1 var(--serif)}
+.giving-heading-copy span{font-size:.74vw;color:var(--gold)}
+.giving-logo,.giving-logo img{width:4.9vw;height:3.7vw;background:none;box-shadow:none}
+.giving-heading p{font:italic 1.33vw var(--serif)}
+.giving-methods{min-height:7.8vw;border-top:2px solid var(--gold)}
+.giving-method{color:#fff;padding:1.1vw 1.45vw;grid-template-columns:3.65vw minmax(0,1fr);gap:1vw}
+.giving-method+.giving-method::before{background:#efdcc44f}
+.method-icon{height:3.45vw;width:3.45vw;border-radius:.78vw}
+.paypal .method-icon img,.online .method-icon svg{height:2.3vw;width:2.3vw}
+.method-copy span{color:var(--gold);font-size:.9vw}
+.method-copy strong{font-size:1.38vw}
+.method-copy small{color:#ece2f5;font-size:.9vw}
+.giving-sheen,.giving-bottom-glow{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
