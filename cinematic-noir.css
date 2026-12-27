@@ -707,3 +707,20 @@ body[data-scene="offering"] .message h1,
 body[data-scene="offering"] .message p{
   animation:none!important;
 }
+
+/* Main Noir only. Preserve the current type sizes, framing and motion. */
+body[data-theme="main"] .message h1{
+  letter-spacing:-.048em;
+  text-shadow:0 3px 16px rgba(0,0,0,.38);
+}
+body[data-theme="main"] :is(.eyebrow,.countdown span){
+  color:#bf79ff;
+}
+body[data-theme="main"] :is(.message p,.countdown p){
+  border-image:linear-gradient(90deg,#ad55ff 0 14%,rgba(255,255,255,.32) 14% 100%) 1;
+}
+@media (min-width:1780px){
+  body[data-theme="main"] .giving-options article:nth-child(2) strong{
+    font-size:min(1.02vw,23px);
+  }
+}
