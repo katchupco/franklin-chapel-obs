@@ -20,8 +20,9 @@ Every full-screen scene uses different current Franklin Chapel website media sel
 - Be Right Back: pastor video
 - Service Ending: official First Family portrait with a custom purple gradient
 
-The Live Worship overlay includes the supplied Franklin Chapel 150 Years logo
-in the lower-right corner with animated rotating halo rings.
+Live Worship keeps the camera feed transparent with the church name at the
+upper left and a white FC mark at the lower right. The mark has a soft shadow
+and floats gently unless reduced motion is enabled.
 
 The five-minute countdown starts at `05:00` whenever its browser source loads,
 uses the randomized 2026 photo rotation, displays a randomly selected Bible

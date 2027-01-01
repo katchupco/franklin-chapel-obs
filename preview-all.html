@@ -52,8 +52,9 @@
     const gallery=document.querySelector("#gallery");
     scenes.forEach(([name,file,isLive])=>{
       const card=document.createElement("article");
-        const versionedFile=`${file}?v=giving-overlay-1`;
-        card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
+      const version=file==="02-live-worship.html" ? "live-fc-1" : "giving-overlay-1";
+      const versionedFile=`${file}?v=${version}`;
+      card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
       gallery.append(card);
     });
     const resize=()=>{
