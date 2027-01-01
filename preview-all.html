@@ -47,15 +47,20 @@
       ["05A • Giving Overlay","05a-giving-overlay.html",true],
       ["06 • Be Right Back","06-be-right-back.html"],
       ["07 • Service Ending / Farewell","07-service-ending.html"],
+      ["08 • Pastor Lower Third","08-pastor-lower-third.html",false,"1166302139715353"],
+      ["09 • Sermon Lower Third","09-sermon-lower-third.html",false,"1166302793048621"],
+      ["10 • Scripture Lower Third","10-scripture-lower-third.html",false,"1166302513048649"],
       ["T • Branded Transition","12-branded-transition.html"]
     ];
     const gallery=document.querySelector("#gallery");
-    scenes.forEach(([name,file,isLive])=>{
+    scenes.forEach(([name,file,isLive,photo])=>{
       const card=document.createElement("article");
-      const version = ["01-starting-soon.html","11-five-minute-countdown.html"].includes(file)
-        ? "gallery-47-1" : file==="02-live-worship.html" ? "live-fc-1" : "giving-overlay-1";
+      const version = "noir-fc-1";
       const versionedFile=`${file}?v=${version}`;
       card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
+      if (photo) {
+        card.querySelector(".shell").style.background = `url("assets/facebook/${photo}.jpg") center 35% / cover`;
+      }
       gallery.append(card);
     });
     const resize=()=>{

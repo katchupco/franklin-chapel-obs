@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Franklin Chapel Live Package</title>
-  <link rel="stylesheet" href="styles.css?v=lowerthird-tv-scale-1">
-  <link rel="stylesheet" href="cinematic-noir.css?v=gallery-47-1">
+  <link rel="stylesheet" href="styles.css?v=noir-fc-1">
+  <link rel="stylesheet" href="cinematic-noir.css?v=noir-fc-1">
   <link rel="stylesheet" href="back-to-school-theme.css?v=22">
+  <link rel="stylesheet" href="obs-tool/overlay.css?v=noir-fc-1">
 </head>
 <body>
   <main id="scene" class="scene">
@@ -101,15 +102,15 @@
       <div class="welcome">WELCOME<br>HOME.</div>
     </section>
 
-    <section class="lower-third-only">
-      <div class="lt-accent"></div>
-      <img src="assets/franklin-lower-third-mark.png" alt="Franklin Chapel mark">
-      <div class="lt-copy">
+    <section class="lower-third-only fc-caption show">
+      <div class="accent"></div>
+      <img src="assets/franklin-fc.svg" alt="Franklin Chapel mark">
+      <div class="copy">
         <span id="lt-kicker">SENIOR PASTOR</span>
         <strong id="lt-primary">PASTOR / SPEAKER</strong>
         <small id="lt-secondary">FRANKLIN CHAPEL AME ZION CHURCH</small>
       </div>
-      <b class="belief-stack"><i class="belief-words"><span>WE</span><strong>BELIEVE</strong><em>GOD!</em></i></b>
+      <b class="belief-stack"><span>WE</span><strong>BELIEVE</strong><em>GOD!</em></b>
     </section>
 
     <section class="scripture-card">
@@ -170,6 +171,12 @@
     document.body.dataset.theme = themeName;
     document.body.dataset.layout = params.get("layout") || "standard";
 
+    if (themeName === "main" && sceneName !== "welcome" && sceneName !== "live") {
+      document.body.classList.add("noir");
+      document.querySelector(".site-logo").src = "assets/franklin-fc.svg";
+      document.querySelector(".brand-website img").src = "assets/franklin-fc.svg";
+    }
+
     if (sceneName === "starting" || sceneName === "countdown") {
       // Photo IDs from facebook.com/franklinchapelnc/photos, served locally for OBS.
       const recent = isB2S ? [] : [
@@ -205,6 +212,8 @@
       };
       const gallery = document.querySelector(".starting-gallery");
       const playlist = [];
+      const moves = ["push", "pull", "glide"];
+      let shot = 0;
       const nextPhoto = () => {
         if (!playlist.length) {
           shuffle(recent);
@@ -232,6 +241,10 @@
         }
         await delay;
         if (gallery.childElementCount === 2) gallery.firstElementChild.remove();
+        if (!isB2S) {
+          img.dataset.move = moves[shot++ % moves.length];
+          if (gallery.childElementCount) img.classList.add("dissolve");
+        }
         gallery.append(img);
         advanceGallery();
       };

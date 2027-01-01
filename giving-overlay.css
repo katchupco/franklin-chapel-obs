@@ -28,8 +28,9 @@ body { color: #fff; font-family: Arial, Helvetica, sans-serif; }
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.16);
   border-bottom: 0;
+  backdrop-filter: blur(20px);
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(105deg, rgba(8,5,12,.96), rgba(41,14,57,.94) 64%, rgba(85,29,118,.87));
+  background: linear-gradient(105deg, rgba(8,5,12,.94), rgba(41,14,57,.9) 64%, rgba(85,29,118,.83));
   box-shadow: inset 0 1px rgba(255,255,255,.1), 0 -10px 34px rgba(0,0,0,.2);
 }
 .giving-heading::after { content: ""; position: absolute; right: -8%; bottom: -55px; width: 330px; height: 120px; transform: rotate(-7deg); background: radial-gradient(ellipse, rgba(169,76,255,.32), transparent 67%); }
@@ -79,7 +80,7 @@ body { color: #fff; font-family: Arial, Helvetica, sans-serif; }
 .method-copy { min-width: 0; }
 .method-copy span, .method-copy strong, .method-copy small { display: block; }
 .method-copy span { color: #6f5d79; font-size: 12px; font-weight: 900; letter-spacing: .17em; }
-.method-copy strong { overflow: hidden; margin: 6px 0 5px; font-size: clamp(16px, 1.25vw, 24px); line-height: 1; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+.method-copy strong { margin: 6px 0 5px; font-size: min(1.18vw, 21px); line-height: 1.08; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .method-copy small { color: #786d7e; font-size: 12px; }
 
 .giving-bottom-glow { position: absolute; z-index: 1; left: 12%; right: 12%; bottom: -17px; height: 34px; pointer-events: none; opacity: .42; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(228,188,104,.46) 0 15%, rgba(169,76,255,.38) 38%, transparent 73%); filter: blur(12px); }
@@ -98,4 +99,14 @@ body { color: #fff; font-family: Arial, Helvetica, sans-serif; }
   .paypal .method-icon img { width: 43px; height: 43px; }
   .method-copy strong { font-size: 13px; letter-spacing: -.045em; }
   .method-copy small { display: none; }
+}
+
+@media (max-width: 1450px) {
+  .giving-method { grid-template-columns: 4vw minmax(0,1fr); gap: 1vw; padding: 1.3vw; }
+  .method-icon { width: 4vw; height: 4vw; border-radius: .8vw; }
+  .paypal .method-icon img, .online .method-icon svg { width: 70%; height: 70%; }
+  .method-copy strong { font-size: 1.19vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .giving-overlay, .giving-sheen, .giving-method::after { animation: none; }
 }
