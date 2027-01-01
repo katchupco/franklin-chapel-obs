@@ -13,7 +13,12 @@ This package uses the selected Cinematic Noir broadcast identity: full-bleed Fra
 Every full-screen scene uses different current Franklin Chapel website media selected for its purpose:
 
 - Welcome: church fellowship video
-- Starting Soon: seven photos randomly selected from a 19-image 2026 gallery each time the scene loads
+- Starting Soon and Five Minute Countdown share 47 different photos. Both open
+  with a recent image from [Franklin Chapel on Facebook](https://www.facebook.com/franklinchapelnc/photos/).
+  Each pass mixes 19 December photos with 28 from the existing gallery, then
+  reshuffles after 6 minutes and 16 seconds. Each image stays for eight seconds.
+  The Facebook photos are saved in `assets/facebook/` by photo ID so playback
+  does not depend on Facebook access.
 - Scripture: the Word being shared in the sanctuary
 - Announcements: church family video with three automatically updated events
 - Offering: a current ministry and recognition moment

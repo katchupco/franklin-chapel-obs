@@ -32,30 +32,24 @@ body[data-scene="welcome"] .scene::after,body[data-scene="starting"] .scene::aft
   overflow:hidden;
   background:#100c14;
 }
-.starting-gallery figure{
-  position:absolute;
-  inset:0;
-  margin:0;
-  overflow:hidden;
-  opacity:0;
-  background:#100c14;
-  animation:galleryShuffle 56s ease-in-out infinite;
-}
-.starting-gallery figure:nth-child(1){animation-delay:-1.6s}
-.starting-gallery figure:nth-child(2){animation-delay:6.4s}
-.starting-gallery figure:nth-child(3){animation-delay:14.4s}
-.starting-gallery figure:nth-child(4){animation-delay:22.4s}
-.starting-gallery figure:nth-child(5){animation-delay:30.4s}
-.starting-gallery figure:nth-child(6){animation-delay:38.4s}
-.starting-gallery figure:nth-child(7){animation-delay:46.4s}
 .starting-gallery img{
+  position:absolute;
+  right:0;
+  top:0;
   width:100%;
   height:100%;
   object-fit:cover;
-  filter:saturate(.82) contrast(1.08);
+  object-position:center 32%;
+  filter:saturate(.86) contrast(1.05);
   animation:galleryDrift 16s ease-in-out infinite alternate;
 }
-.starting-gallery figure:nth-child(even) img{animation-direction:alternate-reverse}
+body[data-theme="main"] .starting-gallery{
+  left:25%;
+  mask-image:linear-gradient(to right,transparent,#000 24%);
+}
+.starting-gallery img + img{
+  animation:galleryFade 1.6s ease-in-out, galleryDrift 16s ease-in-out infinite alternate;
+}
 body[data-scene="starting"] .starting-gallery,
 body[data-scene="countdown"] .starting-gallery{display:block}
 
@@ -681,11 +675,9 @@ body[data-scene="scripturelower"] .wash{display:none}
   from{opacity:0;transform:translate3d(28px,18px,0) scale(.97)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
-@keyframes galleryShuffle{
-  0%{opacity:0}
-  4%{opacity:1}
-  12.5%{opacity:1}
-  18%,100%{opacity:0}
+@keyframes galleryFade{
+  from{opacity:0}
+  to{opacity:1}
 }
 @keyframes galleryDrift{
   from{transform:scale(1.02) translate3d(0,0,0)}
@@ -717,7 +709,7 @@ body[data-scene="scripturelower"] .wash{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .scene::after,.scene-video,.scene-photo,.worship-atmosphere::before,.worship-atmosphere::after,.worship-atmosphere>b,.wash::before,.topbar,.brand,.eyebrow,.message h1,.message p,
-  .scripture-card,.events article,.starting-gallery figure,.starting-gallery img,
+  .scripture-card,.events article,.starting-gallery img,
   .anniversary-badge,.anniversary-badge::before,.anniversary-badge::after,
   .countdown span,.countdown strong,.countdown p,.giving-options article,
   .giving-qr::after{animation:none!important}

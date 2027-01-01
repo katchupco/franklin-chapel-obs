@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Franklin Chapel Live Package</title>
   <link rel="stylesheet" href="styles.css?v=lowerthird-tv-scale-1">
-  <link rel="stylesheet" href="cinematic-noir.css?v=live-fc-1">
+  <link rel="stylesheet" href="cinematic-noir.css?v=gallery-47-1">
   <link rel="stylesheet" href="back-to-school-theme.css?v=22">
 </head>
 <body>
@@ -15,15 +15,7 @@
       <i></i><i></i><i></i>
     </div>
     <video id="sceneVideo" class="scene-video" autoplay muted loop playsinline aria-hidden="true"></video>
-    <div class="starting-gallery" aria-hidden="true">
-      <figure><img src="assets/current-scripture.jpg" alt=""></figure>
-      <figure><img src="assets/current-offering.jpg" alt=""></figure>
-      <figure><img src="assets/current-outside.jpg" alt=""></figure>
-      <figure><img src="assets/current-newbigzo.png" alt=""></figure>
-      <figure><img src="assets/current-gallery-fellowship.jpg" alt=""></figure>
-      <figure><img src="assets/current-gallery-sanctuary.jpg" alt=""></figure>
-      <figure><img src="assets/current-gallery-tea.jpg" alt=""></figure>
-    </div>
+    <div class="starting-gallery" aria-hidden="true"></div>
     <div class="scene-photo" aria-hidden="true"></div>
     <div class="worship-atmosphere" aria-hidden="true"><b></b></div>
     <div class="b2s-graphics" aria-hidden="true"><i class="locker-vents"></i><i class="pencil-stroke"></i><i class="school-bus"></i><i class="yearbook-frame"></i><span>BACK 2 SCHOOL</span></div>
@@ -178,64 +170,72 @@
     document.body.dataset.theme = themeName;
     document.body.dataset.layout = params.get("layout") || "standard";
 
-    const galleryGroups = [
-      [
-        "assets/2026-pulpit.jpg",
-        "assets/2026-congregation.jpg",
-        "assets/current-scripture.jpg",
-        "assets/2026-education-pulpit.jpg"
-      ],
-      [
-        "assets/2026-worship-family.jpg",
-        "assets/current-gallery-sanctuary.jpg",
-        "assets/2026-church-family-group.jpg"
-      ],
-      [
-        "assets/2026-youth-service.jpg",
-        "assets/2026-youth-activity.jpg",
-        "assets/gallery-IMG_3107.jpg",
-        "assets/gallery-IMG_3114.jpg",
-        "assets/gallery-IMG_3124.jpg",
-        "assets/gallery-IMG_3134.jpg"
-      ],
-      [
-        "assets/2026-outreach-table.jpg",
-        "assets/2026-fellowship-conversation.jpg",
-        "assets/2026-fellowship-laughter.jpg",
-        "assets/current-gallery-fellowship.jpg",
-        "assets/gallery-IMG_3127.jpg",
-        "assets/gallery-IMG_3131.jpg"
-      ],
-      [
-        "assets/2026-fellowship-tea.jpg",
-        "assets/current-gallery-tea.jpg",
-        "assets/2026-tea-group.jpg",
-        "assets/2026-tea-portrait.jpg"
-      ],
-      [
-        "assets/2026-celebration.jpg",
-        "assets/offering-real-2026.jpg",
-        "assets/current-offering.jpg"
-      ],
-      [
-        "assets/current-outside.jpg",
-        "assets/current-newbigzo.png",
-        "assets/gallery-IMG_3137.jpg",
-        "assets/gallery-IMG_3140.jpg",
-        "assets/gallery-IMG_3141.jpg"
-      ]
-    ];
     if (sceneName === "starting" || sceneName === "countdown") {
-      const shuffled = galleryGroups.map(group =>
-        group[Math.floor(Math.random() * group.length)]
-      );
-      for (let index = shuffled.length - 1; index > 0; index--) {
-        const randomIndex = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
-      }
-      document.querySelector(".starting-gallery").innerHTML = shuffled
-        .map(src => `<figure><img src="${src}" alt=""></figure>`)
-        .join("");
+      // Photo IDs from facebook.com/franklinchapelnc/photos, served locally for OBS.
+      const recent = isB2S ? [] : [
+        "1166420629703504", "1166308623048038", "1166308609714706",
+        "1166302793048621", "1166302779715289", "1166302613048639",
+        "1166302513048649", "1166302139715353", "1166301966382037",
+        "1166301949715372", "1166301689715398", "1166301679715399",
+        "1157998180545749", "1157998117212422", "1157998033879097",
+        "1166302396381994", "1166302319715335", "1166302303048670",
+        "1166302216382012"
+      ].map(id => `facebook/${id}.jpg`);
+      const archive = [
+        "2026-celebration.jpg", "2026-congregation.jpg",
+        "2026-fellowship-conversation.jpg", "2026-fellowship-laughter.jpg",
+        "2026-fellowship-tea.jpg", "2026-outreach-table.jpg",
+        "2026-pulpit.jpg", "2026-tea-group.jpg",
+        "2026-tea-portrait.jpg", "2026-worship-family.jpg",
+        "2026-youth-activity.jpg", "2026-youth-service.jpg",
+        "current-gallery-fellowship.jpg", "current-gallery-sanctuary.jpg",
+        "current-newbigzo.png", "current-offering.jpg",
+        "current-outside.jpg", "current-scripture.jpg",
+        "gallery-IMG_3107.jpg", "gallery-IMG_3114.jpg",
+        "gallery-IMG_3124.jpg", "gallery-IMG_3127.jpg",
+        "gallery-IMG_3131.jpg", "gallery-IMG_3134.jpg",
+        "gallery-IMG_3137.jpg", "gallery-IMG_3140.jpg",
+        "gallery-IMG_3141.jpg", "offering-real-2026.jpg"
+      ];
+      const shuffle = photos => {
+        for (let i = photos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [photos[i], photos[j]] = [photos[j], photos[i]];
+        }
+      };
+      const gallery = document.querySelector(".starting-gallery");
+      const playlist = [];
+      const nextPhoto = () => {
+        if (!playlist.length) {
+          shuffle(recent);
+          shuffle(archive);
+          playlist.push(...archive);
+          // Spread new photos evenly through each pass, starting with one.
+          const total = recent.length + archive.length;
+          recent.forEach((src, i) => playlist.splice(Math.floor(i * total / recent.length), 0, src));
+        }
+        const img = new Image();
+        img.alt = "";
+        img.src = "assets/" + playlist.shift();
+        return img;
+      };
+
+      // Decode one photo ahead. Keep the previous frame if a file is slow or missing.
+      const advanceGallery = async () => {
+        const img = nextPhoto();
+        const delay = new Promise(resolve => setTimeout(resolve, gallery.childElementCount ? 8000 : 0));
+        try {
+          await img.decode();
+        } catch {
+          setTimeout(advanceGallery, 500);
+          return;
+        }
+        await delay;
+        if (gallery.childElementCount === 2) gallery.firstElementChild.remove();
+        gallery.append(img);
+        advanceGallery();
+      };
+      advanceGallery();
     }
 
     const sceneVideos = {
