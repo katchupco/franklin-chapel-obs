@@ -41,7 +41,7 @@
       ["02C • Split Screen Guest","15-split-screen.html",true],
       ["03 • Scripture","03-scripture.html"],
       ["04 • Announcements","04-announcements.html"],
-      ["04A • Camera Announcements","04a-camera-announcements.html",true],
+      ["04A • Camera Announcements","04a-camera-announcements.html"],
       ["04C • Narrated Announcement Reel","04c-announcement-reel.html"],
       ["05 • Offering","05-offering.html"],
       ["05A • Giving Overlay","05a-giving-overlay.html",true],
@@ -56,7 +56,8 @@
     scenes.forEach(([name,file,isLive,photo])=>{
       const card=document.createElement("article");
       const version = photo ? "belief-1" : "noir-fc-1";
-      const versionedFile=`${file}?v=${version}`;
+      const versionedFile=file==="04a-camera-announcements.html"
+        ? file+"?preview=1&v=chapel-1" : `${file}?v=${version}`;
       card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
       if (photo) {
         card.querySelector(".shell").style.background = `url("assets/facebook/${photo}.jpg") center 35% / cover`;

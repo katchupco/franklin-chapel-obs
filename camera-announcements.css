@@ -1,0 +1,170 @@
+* { box-sizing:border-box }
+body {
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+body.preview { background:#0d0913 }
+body.preview::before {
+  content:"";
+  position:absolute;
+  inset:0 40% 0 0;
+  background:url("assets/facebook/1166302139715353.jpg") center 32% / cover;
+}
+main {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:40%;
+  display:grid;
+  grid-template-rows:12% 68% 20%;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 90% 7%,#40206488,transparent 46%),
+    radial-gradient(ellipse at 0 84%,#45216d55,transparent 37%),
+    linear-gradient(136deg,#170d25 0%,#0d0916 50%,#09070f);
+  border-left:1px solid #dcc2ff77;
+  box-shadow:-.6vw 0 2vw #0a041545;
+}
+main::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -1px;
+  width:.15vw;
+  background:linear-gradient(transparent,#b068ff 25%,#efd6ff 38%,#8743f3 60%,transparent);
+}
+header,footer {
+  display:flex;
+  align-items:center;
+  margin:0 3.1vw;
+}
+header {gap:1vw}
+header img {width:3.35vw}
+h1 {
+  margin:0;
+  font-size:1.23vw;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.count {
+  margin-left:auto;
+  color:#c1a6da;
+  font-variant-numeric:tabular-nums;
+  font-size:1.05vw;
+  letter-spacing:.06em;
+  word-spacing:.15em;
+}
+.count b {font-size:1.32vw;color:white}
+#events {position:relative}
+article {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-rows:63% 37%;
+  opacity:0;
+  transition:opacity .48s ease;
+}
+article.active {opacity:1;z-index:1}
+figure {
+  position:relative;
+  height:100%;
+  margin:0 3.1vw;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:#21112f;
+  border-radius:.75vw;
+  box-shadow:0 .7vw 2.2vw #06030c80;
+}
+figure::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid #f5e4ff3b;
+  border-radius:inherit;
+}
+figure img {position:absolute;width:100%;height:100%}
+.ambience {object-fit:cover;filter:blur(1.5vw);transform:scale(1.25);opacity:.44}
+.flyer {object-fit:contain}
+.photo .flyer {object-fit:cover;object-position:50% 37%}
+.details {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.7vw;
+  text-align:center;
+  padding:.65vw 2.5vw;
+  min-height:0;
+}
+.when {
+  color:#d8b3ff;
+  display:flex;
+  align-items:center;
+  gap:.85vw;
+  font-size:1.24vw;
+  letter-spacing:.085em;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.time:not(:empty)::before {
+  content:"";
+  display:inline-block;
+  width:.32vw;
+  height:.32vw;
+  margin:0 .85vw .25vw 0;
+  background:#bb7cff;
+  border-radius:50%;
+}
+h2 {
+  font-size:2.74vw;
+  line-height:1.02;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.venue {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45vw;
+  font-size:1.18vw;
+  line-height:1.2;
+  color:#dfd9ea;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.venue svg {width:1.14vw;flex:none;color:#bf8bff}
+footer {
+  position:relative;
+  justify-content:space-between;
+  gap:1vw;
+  border-top:1px solid #d6c2ff40;
+  padding-bottom:1.55vh;
+}
+footer strong,footer span {display:block}
+footer strong {font-size:1.46vw;letter-spacing:-.025em}
+footer span {color:#d2b8ee;margin-top:.43vw;font-size:1.04vw}
+footer img {width:7.5vw;border-radius:.35vw}
+@media (prefers-reduced-motion:no-preference) {
+  main {animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
+  .active .details {animation:enter .62s cubic-bezier(.2,.8,.2,1) both}
+  .multiple .active::after {
+    content:"";
+    position:absolute;
+    bottom:-1px;
+    left:3.1vw;
+    right:3.1vw;
+    height:2px;
+    background:linear-gradient(90deg,#8643e8,#d7a7ff);
+    transform-origin:left;
+    animation:progress var(--duration) linear both;
+  }
+}
+@keyframes enter {from{opacity:0;transform:translateX(1vw)}to{opacity:1;transform:none}}
+@keyframes progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce) {article{transition:none}}
