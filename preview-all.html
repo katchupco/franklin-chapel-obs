@@ -55,7 +55,7 @@
     const gallery=document.querySelector("#gallery");
     scenes.forEach(([name,file,isLive,photo])=>{
       const card=document.createElement("article");
-      const version = "noir-fc-1";
+      const version = photo ? "belief-1" : "noir-fc-1";
       const versionedFile=`${file}?v=${version}`;
       card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
       if (photo) {

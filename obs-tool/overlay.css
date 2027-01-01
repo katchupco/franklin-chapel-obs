@@ -68,19 +68,47 @@
   letter-spacing:.085em;
   line-height:1.24;
 }
+/* Original stacked lettering, scaled from the 1920px broadcast layout. */
 .fc-caption .belief-stack {
-  display:grid;
-  justify-items:center;
-  gap:.15vw;
-  padding:.25vw 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-right:1.82vw;
   border-left:1px solid rgba(255,255,255,.19);
-  font-weight:900;
-  line-height:.96;
-  letter-spacing:-.03em;
-  font-size:1.55vw;
+  text-align:right;
+  text-transform:uppercase;
 }
-.fc-caption .belief-stack span {color:#e1c3ff;font-size:1vw;letter-spacing:.24em}
-.fc-caption .belief-stack em {font-size:2.05vw;font-style:normal}
+.fc-caption .belief-stack > * {
+  font-style:normal;
+  font-weight:950;
+  line-height:.74;
+  letter-spacing:-.055em;
+  transform:skewX(-3deg);
+  transform-origin:right center;
+}
+.fc-caption .belief-stack span {
+  font-size:1.875vw;
+  background:linear-gradient(135deg,#bd78ff 8%,#a94cff 52%,rgba(169,76,255,.5) 100%);
+}
+.fc-caption .belief-stack strong {
+  margin:.36458vw 0 .26042vw;
+  font-size:1.77083vw;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.94) 43%,rgba(255,255,255,.58) 76%,rgba(255,255,255,.34) 100%);
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.25));
+}
+.fc-caption .belief-stack :is(span,strong) {
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.fc-caption .belief-stack em {
+  color:transparent;
+  font-size:2.55208vw;
+  -webkit-text-stroke:.08854vw rgba(255,255,255,.88);
+  -webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.78) 48%,rgba(0,0,0,.42) 100%);
+  mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.78) 48%,rgba(0,0,0,.42) 100%);
+  filter:drop-shadow(0 0 6px rgba(192,112,255,.3));
+}
 body[data-scene="scripturelower"] .fc-caption {width:78%}
 body[data-scene="scripturelower"] .fc-caption .copy small {font-size:1.35vw;letter-spacing:.01em}
 
