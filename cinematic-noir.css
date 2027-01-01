@@ -728,48 +728,30 @@ body.noir[data-scene="announcement"][data-layout="camera"] .events{
 .noir .giving-options span{color:#ce9dff}
 .noir .giving-options .giving-brand{color:white}
 .noir[data-scene="offering"] .giving-options{gap:.85vw}
-.noir .eyebrow,.noir .countdown span,.noir .scripture-card span{color:#c48aff}
-/* A quiet line of type in the open space around each title. */
-body[data-theme="main"] .topbar{
-  z-index:3;
-  inset:18.4% auto auto 7.8%;
-  padding:0;
+/* Main titles use one plain caption above the headline. */
+body[data-theme="main"] .topbar {display:none}
+body[data-theme="main"] .eyebrow{
+  color:#e0c3ff;
+  font:700 1.55vw/1.12 Arial,sans-serif;
+  letter-spacing:.22em;
+}
+.noir:is([data-scene="scripture"],[data-scene="announcement"])[data-layout="standard"] .brand {display:flex}
+.noir[data-scene="announcement"][data-layout="standard"] .message {top:19%}
+.noir[data-scene="announcement"] .message h1 {margin:.9vw 0 1vw}
+.noir[data-scene="announcement"] .message p {margin:.6vw 0 0;padding-top:.8vw}
+.noir .countdown span,.noir .scripture-card span{
+  margin-top:1.2vw;
+  color:#ddd7e2;
+}
+.noir .scripture-card strong{
   border:0;
-  background:linear-gradient(180deg,rgba(225,195,255,.18),rgba(192,146,244,.035) 82%);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-  -webkit-text-stroke:max(1px,.085vw) rgba(221,192,255,.42);
-  mask-image:linear-gradient(105deg,#000 5%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.76));
-  backdrop-filter:none;
-  font-size:4.72vw;
-  letter-spacing:-.04em;
-  line-height:1;
-  white-space:nowrap;
-  pointer-events:none;
+  margin-top:.9vw;
+  padding:0;
 }
-body[data-theme="main"][data-scene="countdown"] .topbar {top:auto;bottom:9%;font-size:6.75vw}
-body[data-theme="main"][data-scene="scripture"] .topbar {top:11%;font-size:5.25vw}
-body[data-theme="main"][data-scene="announcement"] .topbar {top:4.6%;left:6.9%;font-size:3.65vw}
-body[data-theme="main"][data-scene="offering"] .topbar {top:auto;bottom:31%;left:6.8%;font-size:5.9vw}
-body[data-theme="main"][data-scene="brb"] .topbar {top:auto;bottom:12%;font-size:5.9vw}
-body[data-theme="main"][data-scene="welcome"] .topbar {top:auto;bottom:15.5%}
-body[data-theme="main"][data-layout="camera"] .topbar {display:none}
+.noir .scripture-card .eyebrow {animation:none}
 @media (max-width:1280px){
-  body[data-theme="main"][data-scene="welcome"] .message h1 {margin:1vw 0}
-  body[data-theme="main"][data-scene="welcome"] .message p {margin:.9vw 0 0;padding-top:.85vw}
-}
-.noir:is([data-scene="scripture"],[data-scene="announcement"]) .topbar{
-  display:flex;
-  align-items:center;
-  gap:1.05vw;
-}
-.noir:is([data-scene="scripture"],[data-scene="announcement"]) .topbar::before{
-  content:"";
-  width:.93em;
-  height:.76em;
-  opacity:.65;
-  background:url("assets/franklin-fc.svg") center/contain no-repeat;
+  body[data-theme="main"]:is([data-scene="welcome"],[data-scene="ending"]) .message h1 {margin:1vw 0}
+  body[data-theme="main"]:is([data-scene="welcome"],[data-scene="ending"]) .message p {margin:.9vw 0 0;padding-top:.85vw}
 }
 .noir .wash::before{
   height:2px;

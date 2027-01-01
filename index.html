@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Franklin Chapel Live Package</title>
   <link rel="stylesheet" href="styles.css?v=noir-fc-1">
-  <link rel="stylesheet" href="cinematic-noir.css?v=title-1">
+  <link rel="stylesheet" href="cinematic-noir.css?v=title-2">
   <link rel="stylesheet" href="back-to-school-theme.css?v=22">
   <link rel="stylesheet" href="obs-tool/overlay.css?v=verse-1">
 </head>
@@ -277,6 +277,7 @@
       document.body.dataset.media = "static";
     }
 
+    const belief = document.getElementById("topbar").textContent;
     const content = isB2S ? {
       welcome: ["BACK 2 SCHOOL SUNDAY", "WELCOME<br>HOME.", "COVERED • EQUIPPED • CALLED"],
       starting: ["GET READY FOR WORSHIP", "STREAM<br>STARTING SOON.", "COVERED • EQUIPPED • CALLED"],
@@ -288,18 +289,22 @@
       live: ["", "", ""],
       scripture: ["", "", ""]
     } : {
-      welcome: ["YOU BELONG HERE", "WELCOME<br>HOME.", "WORSHIP • GROW • SERVE • BELIEVE"],
-      starting: ["PREPARE YOUR HEART", "STREAM<br>STARTING SOON.", "SUNDAY WORSHIP • 10:00 AM"],
-      countdown: ["", "", ""],
-      brb: ["SERVICE WILL CONTINUE", "WE’LL BE<br>RIGHT BACK.", "WORSHIP WILL CONTINUE SHORTLY."],
-      ending: ["UNTIL WE MEET AGAIN", "THANK YOU FOR<br>WORSHIPING WITH US.", "SEE YOU NEXT SUNDAY • 10:00 AM"],
-      announcement: ["LIFE AT FRANKLIN CHAPEL", "WHAT’S<br>HAPPENING.", "MARK YOUR CALENDAR"],
-      offering: ["AN ACT OF WORSHIP", "THANK YOU FOR<br>YOUR GENEROSITY.", "FRANKLINCHAPEL.ORG/GIVE"],
+      welcome: [belief, "WELCOME<br>HOME.", "WORSHIP • GROW • SERVE • BELIEVE"],
+      starting: [belief, "STREAM<br>STARTING SOON.", "SUNDAY WORSHIP • 10:00 AM"],
+      countdown: [belief, "", ""],
+      brb: [belief, "WE’LL BE<br>RIGHT BACK.", "WORSHIP WILL CONTINUE SHORTLY."],
+      ending: [belief, "THANK YOU FOR<br>WORSHIPING WITH US.", "SEE YOU NEXT SUNDAY • 10:00 AM"],
+      announcement: [belief, "WHAT’S<br>HAPPENING.", "MARK YOUR CALENDAR"],
+      offering: [belief, "THANK YOU FOR<br>YOUR GENEROSITY.", "FRANKLINCHAPEL.ORG/GIVE"],
       live: ["", "", ""],
-      scripture: ["", "", ""]
+      scripture: [belief, "", ""]
     };
     const selected = content[sceneName] || content.starting;
-    document.getElementById("eyebrow").textContent = selected[0];
+    const eyebrow = document.getElementById("eyebrow");
+    eyebrow.textContent = selected[0];
+    if (themeName === "main" && (sceneName === "countdown" || sceneName === "scripture")) {
+      document.querySelector(sceneName === "countdown" ? ".countdown" : ".scripture-card").prepend(eyebrow);
+    }
     document.getElementById("headline").innerHTML = selected[1];
     document.getElementById("subhead").textContent = selected[2];
     if (isB2S) {
