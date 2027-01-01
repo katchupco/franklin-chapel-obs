@@ -44,7 +44,7 @@
       ["04A • Camera Announcements","04a-camera-announcements.html?preview=1&v=chapel-1"],
       ["04C • Narrated Announcement Reel","04c-announcement-reel.html"],
       ["05 • Offering","05-offering.html"],
-      ["05A • Giving Overlay","05a-giving-overlay.html",true],
+      ["05A • Giving Overlay","05a-giving-overlay.html",false,"1166302139715353"],
       ["06 • Be Right Back","06-be-right-back.html"],
       ["07 • Service Ending / Farewell","07-service-ending.html"],
       ["08 • Pastor Lower Third","08-pastor-lower-third.html",false,"1166302139715353"],
@@ -55,8 +55,7 @@
     const gallery=document.querySelector("#gallery");
     scenes.forEach(([name,file,isLive,photo])=>{
       const card=document.createElement("article");
-      const version = photo ? "belief-1" : "noir-fc-1";
-      const versionedFile=file.includes("?") ? file : `${file}?v=${version}`;
+      const versionedFile=file.includes("?") ? file : `${file}?v=title-1`;
       card.innerHTML=`<div class="meta"><h2>${name}</h2><a href="${versionedFile}" target="_blank">OPEN FULL SIZE ↗</a></div><div class="shell">${isLive?'<div class="live-note">CAMERA AREA</div>':''}<iframe src="${versionedFile}" title="${name}"></iframe></div>`;
       if (photo) {
         card.querySelector(".shell").style.background = `url("assets/facebook/${photo}.jpg") center 35% / cover`;
