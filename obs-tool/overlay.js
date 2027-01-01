@@ -20,6 +20,7 @@ function handleCommand(data) {
   lastSentAt = data.sentAt || Date.now();
   if (data.action === "hide" || data.action === "hideAll") return hide();
   if (data.action !== "show") return;
+  panel.classList.toggle("scripture-lower", data.kicker?.trim().toUpperCase() === "SCRIPTURE");
   document.querySelector("#kicker").textContent = data.kicker || "";
   document.querySelector("#primary").textContent = data.primary || "";
   document.querySelector("#secondary").textContent = data.secondary || "";

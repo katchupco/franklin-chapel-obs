@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Franklin Chapel Live Package</title>
   <link rel="stylesheet" href="styles.css?v=noir-fc-1">
-  <link rel="stylesheet" href="cinematic-noir.css?v=noir-fc-1">
+  <link rel="stylesheet" href="cinematic-noir.css?v=verse-1">
   <link rel="stylesheet" href="back-to-school-theme.css?v=22">
-  <link rel="stylesheet" href="obs-tool/overlay.css?v=belief-1">
+  <link rel="stylesheet" href="obs-tool/overlay.css?v=verse-1">
 </head>
 <body>
   <main id="scene" class="scene">
@@ -326,6 +326,7 @@
     };
     if (lowerThirds[sceneName]) {
       const values = lowerThirds[sceneName];
+      if (sceneName === "scripturelower") document.querySelector(".lower-third-only").classList.add("scripture-lower");
       document.getElementById("lt-kicker").textContent = params.get("kicker") || values[0];
       document.getElementById("lt-primary").textContent = params.get("primary") || values[1];
       document.getElementById("lt-secondary").textContent = params.get("secondary") || values[2];
@@ -368,6 +369,7 @@
       let lowerActiveId = null;
 
       const syncLiveStack = () => {
+        document.body.classList.toggle("scripture-lower-visible", liveLower.matches(".show.scripture-lower"));
         document.body.classList.toggle("live-overlays-stacked", liveLower.classList.contains("show") && liveScripture.classList.contains("show"));
         document.body.classList.toggle("live-scripture-visible", liveScripture.classList.contains("show"));
       };
@@ -383,6 +385,7 @@
         lowerSentAt = message.sentAt || Date.now();
         if (message.action === "hide" || message.action === "hideAll") return hideLiveLower();
         if (message.action !== "show") return;
+        liveLower.classList.toggle("scripture-lower", message.kicker?.trim().toUpperCase() === "SCRIPTURE");
         document.querySelector("#live-lt-kicker").textContent = message.kicker || "";
         document.querySelector("#live-lt-primary").textContent = message.primary || "";
         document.querySelector("#live-lt-secondary").textContent = message.secondary || "";

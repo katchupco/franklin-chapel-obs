@@ -109,8 +109,29 @@
   mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.78) 48%,rgba(0,0,0,.42) 100%);
   filter:drop-shadow(0 0 6px rgba(192,112,255,.3));
 }
-body[data-scene="scripturelower"] .fc-caption {width:78%}
-body[data-scene="scripturelower"] .fc-caption .copy small {font-size:1.35vw;letter-spacing:.01em}
+/* Scene 10 and the Scripture preset in the lower-third dock. */
+.fc-caption.scripture-lower {
+  width:86%;
+  left:7%;
+  bottom:6%;
+}
+.fc-caption.scripture-lower .copy {margin:1.14vw 0;padding:0 1.8vw}
+.fc-caption.scripture-lower .copy > span {display:none}
+.fc-caption.scripture-lower .copy > strong {
+  margin:0 0 .45vw;
+  font-size:1.48vw;
+  line-height:1.15;
+  letter-spacing:.08em;
+  color:#d9b6ff;
+}
+.fc-caption.scripture-lower .copy > small {
+  font-size:1.98vw;
+  line-height:1.17;
+  letter-spacing:0;
+  color:white;
+  text-wrap:pretty;
+  font-weight:500;
+}
 
 body.overlay-source {
   margin:0;

@@ -607,10 +607,14 @@ body[data-scene="live"][data-theme="main"] .live-logo{
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
   pointer-events:none;
 }
+/* The wider Scripture lower third already carries the FC mark. */
+body[data-scene="live"][data-theme="main"].scripture-lower-visible .live-logo {opacity:0}
 @media (prefers-reduced-motion:no-preference){
   body[data-scene="live"][data-theme="main"] .live-logo{
+    transition:opacity .18s .32s;
     animation:liveLogoFloat 7s ease-in-out infinite;
   }
+  body[data-scene="live"][data-theme="main"].scripture-lower-visible .live-logo {transition-delay:0s}
 }
 @keyframes liveLogoFloat{
   50%{transform:translateY(-4%)}

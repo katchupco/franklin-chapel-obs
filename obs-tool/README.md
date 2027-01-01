@@ -24,3 +24,10 @@ unchecked, and keep overlays above the live camera.
 All control and overlay pages use the same GitHub origin, allowing the docks to
 communicate with the on-screen sources and restore the most recent state.
 
+
+## Scripture lower third
+
+In the lower-third dock, keep **Kicker** set to `SCRIPTURE`, enter the reference
+in **Primary line** and the verse in **Secondary line**. This selects the wider
+Scene 10 layout. The FC corner mark fades out while this preset is on air and
+returns when the panel clears. The separate center Scripture overlay is unchanged.

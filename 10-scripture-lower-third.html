@@ -1,1 +1,26 @@
-<!doctype html><meta charset="utf-8"><title>Scripture Lower Third</title><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;overflow:hidden;background:transparent}</style><iframe src="index.html?v=belief-1&amp;scene=scripturelower&primary=BOOK%201%3A1&secondary=SCRIPTURE%20TEXT" allowtransparency="true"></iframe>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scripture Lower Third</title>
+  <style>
+    html,body,iframe {width:100%;height:100%;margin:0;border:0;overflow:hidden;background:transparent}
+    body.preview {background:url("assets/facebook/1166302513048649.jpg") center 35% / cover}
+  </style>
+</head>
+<body>
+  <iframe title="Scripture lower third" allowtransparency="true"
+    src="index.html?v=verse-1&amp;scene=scripturelower&amp;primary=BOOK%201%3A1&amp;secondary=SCRIPTURE%20TEXT"></iframe>
+  <script>
+    if (new URLSearchParams(location.search).get("preview") === "1") {
+      document.body.classList.add("preview");
+      const frame = document.querySelector("iframe");
+      const url = new URL(frame.src);
+      url.searchParams.set("primary", "JOHN 3:16");
+      url.searchParams.set("secondary", "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.");
+      frame.src = url;
+    }
+  </script>
+</body>
+</html>
