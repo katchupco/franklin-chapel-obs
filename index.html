@@ -171,7 +171,9 @@
     document.body.dataset.theme = themeName;
     document.body.dataset.layout = params.get("layout") || "standard";
 
-    if (themeName === "main" && sceneName !== "live") {
+    if (themeName === "main" && sceneName === "live") {
+      document.querySelector(".brand span").textContent = "A.M.E. ZION";
+    } else if (themeName === "main") {
       const logo = document.querySelector(".site-logo");
       logo.src = "assets/franklin-fc.svg";
       if (["welcome", "starting", "countdown"].includes(sceneName)) {
