@@ -1,12 +1,7 @@
 * { box-sizing:border-box }
-body {
-  margin:0;
-  overflow:hidden;
-  background:transparent;
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-}
-body.preview { background:#0d0913 }
+html,body,main { width:100%; height:100%; margin:0; overflow:hidden }
+body { background:transparent; color:white; font-family:Arial,Helvetica,sans-serif }
+body.preview { background:#100c17 }
 body.preview::before {
   content:"";
   position:absolute;
@@ -14,157 +9,170 @@ body.preview::before {
   background:url("assets/facebook/1166302139715353.jpg") center 32% / cover;
 }
 main {
-  position:absolute;
-  inset:0 0 0 auto;
-  width:40%;
-  display:grid;
-  grid-template-rows:12% 68% 20%;
-  isolation:isolate;
-  background:
-    radial-gradient(ellipse at 90% 7%,#40206488,transparent 46%),
-    radial-gradient(ellipse at 0 84%,#45216d55,transparent 37%),
-    linear-gradient(136deg,#170d25 0%,#0d0916 50%,#09070f);
-  border-left:1px solid #dcc2ff77;
-  box-shadow:-.6vw 0 2vw #0a041545;
-}
-main::before {
-  content:"";
-  position:absolute;
-  inset:0 auto 0 -1px;
-  width:.15vw;
-  background:linear-gradient(transparent,#b068ff 25%,#efd6ff 38%,#8743f3 60%,transparent);
-}
-header,footer {
-  display:flex;
-  align-items:center;
-  margin:0 3.1vw;
-}
-header {gap:1vw}
-header img {width:3.35vw}
-h1 {
-  margin:0;
-  font-size:1.23vw;
-  font-weight:800;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-}
-.count {
-  margin-left:auto;
-  color:#c1a6da;
-  font-variant-numeric:tabular-nums;
-  font-size:1.05vw;
-  letter-spacing:.06em;
-  word-spacing:.15em;
-}
-.count b {font-size:1.32vw;color:white}
-#events {position:relative}
-article {
-  position:absolute;
-  inset:0;
-  display:grid;
-  grid-template-rows:63% 37%;
-  opacity:0;
-  transition:opacity .48s ease;
-}
-article.active {opacity:1;z-index:1}
-figure {
+  --edge:3.5vw;
+  --bottom:5.2vh;
+  --height:17.6vh;
+  --date:10.6vw;
+  --calendar:19vw;
+  --radius:1vw;
   position:relative;
-  height:100%;
-  margin:0 3.1vw;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  isolation:isolate;
-  background:#21112f;
-  border-radius:.75vw;
-  box-shadow:0 .7vw 2.2vw #06030c80;
 }
-figure::after {
+/* The camera stays in the existing left 60% of the OBS scene. */
+.backdrop {
+  position:absolute;
+  inset:0 0 0 60%;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 5% 12%,#8638c4aa,transparent 53%),
+    radial-gradient(ellipse at 100% 84%,#922ef68c,transparent 60%),
+    linear-gradient(137deg,#2d1148,#0b0613 63%,#241039);
+  box-shadow:-.5vw 0 2.8vw #11061c55;
+}
+.backdrop::before,.backdrop::after {
   content:"";
   position:absolute;
-  inset:0;
-  border:1px solid #f5e4ff3b;
-  border-radius:inherit;
+  width:160%;
+  height:130%;
+  border-radius:50%;
+  transform:rotate(32deg);
+  box-shadow:0 0 0 1px #d5b1ff55,0 0 3vw #ad57ff6b,0 0 8vw #b960ff44;
 }
-figure img {position:absolute;width:100%;height:100%}
-.ambience {object-fit:cover;filter:blur(1.5vw);transform:scale(1.25);opacity:.44}
-.flyer {object-fit:contain}
-.photo .flyer {object-fit:cover;object-position:50% 37%}
-.details {
+.backdrop::before { left:13%; top:-70% }
+.backdrop::after { right:10%; bottom:-68%; transform:rotate(46deg) }
+header {
+  position:absolute;
+  top:5.2%;
+  left:var(--edge);
+  display:flex;
+  gap:1.05vw;
+  align-items:center;
+  filter:drop-shadow(0 .1vw .16vw #000b) drop-shadow(0 .1vw .6vw #0007);
+}
+header img { width:4vw }
+h1 { margin:0; font-size:1.28vw; font-weight:700; text-transform:uppercase; letter-spacing:.16em }
+.banner,.date,.details,footer {
+  position:absolute;
+  bottom:var(--bottom);
+  height:var(--height);
+}
+.banner {
+  left:var(--edge);
+  right:var(--edge);
+  overflow:hidden;
+  border-radius:var(--radius);
+  background:linear-gradient(110deg,#fffeff,#f3eff8);
+  box-shadow:0 .8vw 2.6vw #08030f70;
+}
+.banner::before {
+  content:"";
+  display:block;
+  width:var(--date);
+  height:100%;
+  background:
+    radial-gradient(ellipse at 10% 0%,#a955ff99,transparent 70%),
+    linear-gradient(135deg,#6c26bc,#35105d);
+}
+article { opacity:0 }
+article.active { opacity:1 }
+figure {
+  position:absolute;
+  right:var(--edge);
+  width:calc(40vw - 2 * var(--edge));
+  top:5.2%;
+  bottom:calc(2 * var(--bottom) + var(--height));
+  display:grid;
+  grid-template:100% / 100%;
+  place-items:center;
+  margin:0;
+}
+.flyer {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  min-width:0;
+  min-height:0;
+  border-radius:.72vw;
+  box-shadow:0 1vw 2.2vw #08031380,0 0 0 1px #fff2;
+}
+.photo .flyer { width:100%; height:100%; object-fit:cover; object-position:50% 37% }
+.date {
+  left:var(--edge);
+  width:var(--date);
   display:flex;
   flex-direction:column;
-  align-items:center;
   justify-content:center;
-  gap:.7vw;
-  text-align:center;
-  padding:.65vw 2.5vw;
-  min-height:0;
-}
-.when {
-  color:#d8b3ff;
-  display:flex;
   align-items:center;
-  gap:.85vw;
-  font-size:1.24vw;
-  letter-spacing:.085em;
-  font-weight:800;
+  gap:.4vw;
   text-transform:uppercase;
 }
-.time:not(:empty)::before {
-  content:"";
-  display:inline-block;
-  width:.32vw;
-  height:.32vw;
-  margin:0 .85vw .25vw 0;
-  background:#bb7cff;
-  border-radius:50%;
+.date span { font-size:1.48vw; font-weight:700; letter-spacing:.19em; padding-left:.19em }
+.date strong { font-size:5.3vw; line-height:.88; letter-spacing:-.055em; padding-right:.055em }
+.date.weekly strong { font-size:2.7vw }
+.date.weekly span { font-size:1.08vw }
+.details {
+  left:calc(var(--edge) + var(--date) + 2.25vw);
+  right:calc(var(--edge) + var(--calendar) + 1.5vw);
+  color:#1d1229;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.82vw;
+  overflow-wrap:anywhere;
 }
 h2 {
-  font-size:2.74vw;
+  margin:0;
+  font-size:3.08vw;
   line-height:1.02;
   letter-spacing:-.04em;
   text-wrap:balance;
-  margin:0;
-  overflow-wrap:anywhere;
 }
-.venue {
+.info,.when,.venue {
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:.45vw;
-  font-size:1.18vw;
-  line-height:1.2;
-  color:#dfd9ea;
-  text-wrap:balance;
-  overflow-wrap:anywhere;
+  gap:.5vw;
 }
-.venue svg {width:1.14vw;flex:none;color:#bf8bff}
+.info { gap:1.9vw; font-size:1.47vw; line-height:1.13; color:#493d54 }
+.when { font-weight:700; color:#5d2297; flex:none }
+.info svg {
+  width:1.48vw;
+  flex:none;
+  stroke:#773dbc;
+  stroke-width:2;
+  stroke-linecap:round;
+  fill:none;
+}
 footer {
-  position:relative;
-  justify-content:space-between;
-  gap:1vw;
-  border-top:1px solid #d6c2ff40;
-  padding-bottom:1.55vh;
+  right:var(--edge);
+  width:var(--calendar);
 }
-footer strong,footer span {display:block}
-footer strong {font-size:1.46vw;letter-spacing:-.025em}
-footer span {color:#d2b8ee;margin-top:.43vw;font-size:1.04vw}
-footer img {width:7.5vw;border-radius:.35vw}
+footer a {
+  height:100%;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  color:#39244d;
+  font-size:1.22vw;
+  line-height:1.14;
+  letter-spacing:-.02em;
+}
+footer::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:21%;
+  height:58%;
+  border-left:1px solid #35175238;
+}
+footer img { width:8vw; border-radius:.36vw }
 @media (prefers-reduced-motion:no-preference) {
-  main {animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
-  .active .details {animation:enter .62s cubic-bezier(.2,.8,.2,1) both}
-  .multiple .active::after {
-    content:"";
-    position:absolute;
-    bottom:-1px;
-    left:3.1vw;
-    right:3.1vw;
-    height:2px;
-    background:linear-gradient(90deg,#8643e8,#d7a7ff);
-    transform-origin:left;
-    animation:progress var(--duration) linear both;
-  }
+  .banner,footer { animation:lift .65s cubic-bezier(.2,.85,.25,1) both }
+  article { transition:opacity .22s ease }
+  article.active { transition:opacity .38s ease .18s }
+  .active .details,.active .date { animation:lift .64s cubic-bezier(.2,.85,.25,1) both }
+  .active figure { animation:reveal .8s cubic-bezier(.2,.85,.25,1) both }
 }
-@keyframes enter {from{opacity:0;transform:translateX(1vw)}to{opacity:1;transform:none}}
-@keyframes progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce) {article{transition:none}}
+@keyframes lift { from{transform:translateY(1vw)} to{transform:none} }
+@keyframes reveal { from{transform:translateY(.7vw) scale(.98)} to{transform:none} }

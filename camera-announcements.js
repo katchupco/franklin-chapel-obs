@@ -2,24 +2,21 @@ const feed = "https://franklinchapel.org/wp-json/tribe/events/v1/events";
 const churchZone = "America/New_York";
 const duration = 8000;
 const stage = document.querySelector("#events");
-const counter = document.querySelector(".count");
-const pad = value => String(value).padStart(2, "0");
 const churchDay = new Intl.DateTimeFormat("sv-SE", {timeZone:churchZone});
 const dateLabel = new Intl.DateTimeFormat("en-US", {
-  weekday:"short", month:"long", day:"numeric", timeZone:"UTC"
+  weekday:"long", month:"short", day:"numeric", timeZone:"UTC"
 });
 const timeLabel = new Intl.DateTimeFormat("en-US", {
   hour:"numeric", minute:"2-digit", timeZone:"UTC"
 });
 const fallback = {
-  title:"Sunday Worship", date:"Every Sunday", time:"10:00 AM",
+  title:"Sunday Worship", month:"Every", day:"Sun", weekly:true, when:"Sunday at 10:00 AM",
   venue:"Franklin Chapel AME Zion", photo:"assets/current-gallery-sanctuary.jpg"
 };
 
 if (new URLSearchParams(location.search).get("preview") === "1") {
   document.body.classList.add("preview");
 }
-stage.style.setProperty("--duration", duration + "ms");
 
 const decoder = document.createElement("textarea");
 function plainText(value) {
@@ -34,10 +31,13 @@ function readEvent(event) {
   const end = event.utc_end_date || event.utc_start_date;
   const expires = end ? Date.parse(end.replace(" ", "T") + "Z") : null;
   const lastDate = (event.end_date || event.start_date).slice(0,10);
+  const {weekday,month,day} = Object.fromEntries(dateLabel.formatToParts(start).map(p => [p.type,p.value]));
+  const title = plainText(event.title);
   return {
-    title:plainText(event.title),
-    date:dateLabel.format(start),
-    time:event.all_day ? "" : timeLabel.format(start),
+    // Correct the punctuation of this calendar entry on the overlay only.
+    title:title === "Pastor- John T. Morrison Birthday" ? "Pastor John T. Morrison’s Birthday" : title,
+    month, day,
+    when:event.all_day ? weekday : weekday + " at " + timeLabel.format(start),
     venue:plainText(event.venue?.venue),
     artwork:event.image?.sizes?.medium_large?.url || event.image?.url || event.image?.sizes?.medium?.url,
     current:() => event.all_day || !Number.isFinite(expires)
@@ -47,21 +47,21 @@ function readEvent(event) {
 
 function slide(event) {
   const card = document.querySelector("#slide").content.firstElementChild.cloneNode(true);
-  card.querySelector(".date").textContent = event.date;
-  card.querySelector(".time").textContent = event.time;
+  card.querySelector(".date").classList.toggle("weekly", !!event.weekly);
+  card.querySelector(".date span").textContent = event.month;
+  card.querySelector(".date strong").textContent = event.day;
+  card.querySelector(".when span").textContent = event.when;
   card.querySelector("h2").textContent = event.title;
   if (event.venue) card.querySelector(".venue span").textContent = event.venue;
   else card.querySelector(".venue").remove();
   const flyer = card.querySelector(".flyer");
   const photo = () => {
     card.classList.add("photo");
-    card.querySelector(".ambience").remove();
     flyer.src = fallback.photo;
   };
   if (event.artwork && /^https:\/\//i.test(event.artwork)) {
     flyer.addEventListener("error", photo, {once:true});
     flyer.src = event.artwork;
-    card.querySelector(".ambience").src = event.artwork;
   } else photo();
   return card;
 }
@@ -69,9 +69,13 @@ function slide(event) {
 function fitTitle(card) {
   const details = card.querySelector(".details");
   const title = card.querySelector("h2");
-  title.style.fontSize = "";
-  for (let size = 2.6; size > 1 && details.scrollHeight > details.clientHeight + 1; size -= .12) {
+  const info = card.querySelector(".info");
+  title.style.fontSize = info.style.fontSize = "";
+  const fits = () => details.scrollHeight <= details.clientHeight + 1 &&
+    title.scrollHeight + info.scrollHeight <= details.clientHeight * .76;
+  for (let size = 3; size >= 1.35 && !fits(); size -= .08) {
     title.style.fontSize = size + "vw";
+    if (size < 2) info.style.fontSize = "1.22vw";
   }
 }
 
@@ -81,10 +85,6 @@ function advance() {
   events = events.filter(item => item.current());
   const queue = events.length ? events : [fallback];
   const index = (queue.indexOf(active) + 1) % queue.length;
-  counter.hidden = queue.length < 2;
-  stage.classList.toggle("multiple", !counter.hidden);
-  document.querySelector("#position").textContent = pad(index + 1);
-  document.querySelector("#total").textContent = pad(queue.length);
   const next = queue[index];
   if (next === active) return;
   active = next;

@@ -4,39 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Franklin Chapel • Camera Announcements</title>
-  <link rel="stylesheet" href="camera-announcements.css?v=chapel-1">
-  <script defer src="camera-announcements.js?v=chapel-1"></script>
+  <link rel="stylesheet" href="camera-announcements.css?v=calendar-2">
+  <script defer src="camera-announcements.js?v=calendar-2"></script>
 </head>
 <body>
   <main aria-label="Franklin Chapel announcements">
+    <div class="backdrop" aria-hidden="true"></div>
     <header>
       <img src="assets/franklin-fc.svg" alt="Franklin Chapel">
-      <h1>What’s happening</h1>
-      <div class="count" hidden><b id="position"></b> / <span id="total"></span></div>
+      <h1>Announcements</h1>
     </header>
+    <div class="banner" aria-hidden="true"></div>
     <section id="events" aria-live="polite"></section>
     <footer>
-      <div>
-        <strong>Scan for the full calendar</strong>
-        <span>franklinchapel.org/upcoming-events</span>
-      </div>
-      <img src="assets/qr-calendar.svg" alt="QR code for the Franklin Chapel calendar">
+      <a href="https://franklinchapel.org/upcoming-events/" target="_blank" rel="noopener">
+        <strong>Scan for the<br>full calendar</strong>
+        <img src="assets/qr-calendar.svg" alt="QR code for the Franklin Chapel calendar">
+      </a>
     </footer>
   </main>
   <template id="slide">
     <article>
-      <figure>
-        <img class="ambience" alt="">
-        <img class="flyer" alt="">
-      </figure>
+      <figure><img class="flyer" alt=""></figure>
+      <div class="date"><span></span><strong></strong></div>
       <div class="details">
-        <div class="when"><span class="date"></span><span class="time"></span></div>
         <h2></h2>
-        <div class="venue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>
-          </svg>
-          <span></span>
+        <div class="info">
+          <div class="when">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>
+            <span></span>
+          </div>
+          <div class="venue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            <span></span>
+          </div>
         </div>
       </div>
     </article>

@@ -39,7 +39,8 @@ is unavailable, three built-in event cards remain visible.
 
 For **04A Camera Announcements**, place `04a-camera-announcements.html` above the
 camera and frame the presenter in the left 60%. The right panel shows one full
-flyer every eight seconds and keeps the calendar QR code in place. It refreshes
+flyer every eight seconds. A lower third across the bottom of the frame shows the
+date, event, time and location alongside a fixed calendar QR code. It refreshes
 the church feed every 15 minutes and shows Sunday worship details if no current
 events are available. The gallery adds `?preview=1` for a sample camera photo.
 Leave that parameter off in OBS.
