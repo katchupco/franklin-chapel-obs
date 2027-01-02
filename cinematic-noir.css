@@ -593,6 +593,8 @@ body[data-scene="live"][data-theme="main"] .brand{
   text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.5);
 }
 body[data-scene="live"][data-theme="main"] .brand span{
+  text-align:center;
+  margin-top:2px;
   color:var(--white);
   font-weight:600;
 }
