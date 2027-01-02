@@ -3,40 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Franklin Chapel Lower Thirds</title>
-  <link rel="stylesheet" href="controller.css">
+  <title>Franklin Chapel • Lower Thirds</title>
+  <link rel="stylesheet" href="dock.css?v=noir-1">
+  <link rel="stylesheet" href="controller.css?v=noir-1">
 </head>
 <body>
   <header>
-    <span class="diamond">◆</span>
-    <div><strong>FRANKLIN CHAPEL</strong><small>LOWER-THIRD CONTROL</small></div>
-    <button id="hideAll" class="danger">HIDE ALL</button>
+    <img src="../assets/franklin-fc.svg" alt="">
+    <div class="identity"><span>Franklin Chapel</span><h1>Lower Thirds</h1></div>
+    <span id="status" class="state" role="status">Off air</span>
+    <button id="hideAll" class="danger"><svg><use href="assets/dock-icons.svg#stop"/></svg>Hide all</button>
   </header>
-
-  <main id="presets"></main>
-
+  <main>
+    <section class="panel library">
+      <div class="section-head"><h2>Presets</h2><span class="note"><svg><use href="assets/dock-icons.svg#check"/></svg><span id="saveStatus">Autosave on</span></span></div>
+      <div id="presets"></div>
+      <div class="timing">
+        <span class="note"><svg><use href="assets/dock-icons.svg#clock"/></svg>15s on screen</span>
+        <span class="note"><svg><use href="assets/dock-icons.svg#repeat"/></svg>Every 60s</span>
+      </div>
+    </section>
+    <section class="panel editor">
+      <div id="screen">
+        <iframe title="Lower third preview" tabindex="-1" src="example-preview.html?dock=1&amp;v=noir-1"></iframe>
+        <span class="eyebrow"><svg><use href="assets/dock-icons.svg#eye"/></svg>Preview</span>
+        <button id="expand" aria-label="Expand preview"><svg><use href="assets/dock-icons.svg#expand"/></svg></button>
+      </div>
+      <div class="controls">
+        <div class="split"><h2>Edit preset</h2><span id="presetNumber" class="note"></span></div>
+        <div class="pair">
+          <label class="field">Preset name<input class="label" autocomplete="off"></label>
+          <label class="field">Kicker<input class="kicker" autocomplete="off"></label>
+        </div>
+        <label class="field"><span id="primaryLabel">Primary line</span><input class="primary" autocomplete="off"></label>
+        <label class="field"><span id="secondaryLabel">Secondary line</span><textarea class="secondary" rows="1"></textarea></label>
+        <button id="take" class="primary-action"><svg><use href="assets/dock-icons.svg#broadcast"/></svg><span>Show lower third</span></button>
+      </div>
+    </section>
+  </main>
   <template id="presetTemplate">
     <article class="preset">
-      <div class="preset-head">
-        <b class="number"></b>
-        <input class="label" aria-label="Preset label">
-        <span class="status">READY</span>
-      </div>
-      <label>Kicker<input class="kicker"></label>
-      <label>Primary line<input class="primary"></label>
-      <label>Secondary line<input class="secondary"></label>
-      <div class="actions">
-        <div class="standard-time"><strong>15 SEC ON SCREEN</strong><span>REPEATS EVERY 60 SEC</span></div>
-        <label class="air-toggle">
-          <input class="onair" type="checkbox">
-          <span class="toggle-track"><i></i></span>
-          <b>OFF</b>
-        </label>
-      </div>
+      <button class="choose" aria-pressed="false">
+        <svg><use/></svg>
+        <span class="copy"><strong></strong><small></small></span>
+      </button>
+      <label class="switch">
+        <input class="onair" type="checkbox" role="switch">
+        <span class="track"></span>
+      </label>
     </article>
   </template>
-
-  <footer>WE BELIEVE GOD • Six presets save automatically on this computer.</footer>
-  <script src="controller.js?v=timing-15-60-1"></script>
+  <dialog aria-label="Expanded preview">
+    <iframe title="Expanded lower third" tabindex="-1" src="example-preview.html?dock=1&amp;v=noir-1"></iframe>
+    <button id="close" aria-label="Close preview"><svg><use href="assets/dock-icons.svg#close"/></svg></button>
+  </dialog>
+  <script src="controller.js?v=noir-1"></script>
 </body>
 </html>

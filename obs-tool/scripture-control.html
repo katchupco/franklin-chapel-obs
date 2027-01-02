@@ -3,65 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Franklin Chapel Scripture Control</title>
-  <link rel="stylesheet" href="scripture-control.css">
+  <title>Franklin Chapel • Scripture</title>
+  <link rel="stylesheet" href="dock.css?v=noir-1">
+  <link rel="stylesheet" href="scripture-control.css?v=noir-1">
 </head>
 <body>
   <header>
-    <span>◆</span>
-    <div><strong>FRANKLIN CHAPEL</strong><small>LIVE SCRIPTURE CONTROL</small></div>
-    <b id="status">READY</b>
+    <img src="../assets/franklin-fc.svg" alt="">
+    <div class="identity"><span>Franklin Chapel</span><h1>Scripture</h1></div>
+    <span id="status" class="state" role="status">Off air</span>
+    <button id="hide" class="danger" hidden><svg><use href="assets/dock-icons.svg#stop"/></svg>Hide</button>
   </header>
   <main>
-    <div class="field-grid">
-      <label>Translation
-        <select id="translation">
-          <option value="kjv">KJV — King James Version</option>
-          <option value="web">WEB — World English Bible</option>
-          <option value="asv">ASV — American Standard Version</option>
-        </select>
-      </label>
-      <label>Book
-        <select id="book"></select>
-      </label>
-    </div>
-    <label>Chapter and verse
-      <input id="passage" value="3:16" placeholder="Example: 3:16 or 3:16-21">
-    </label>
-    <button id="load">FIND SCRIPTURE</button>
-
-    <section class="verse-preview">
-      <span id="verseCount">NO PASSAGE LOADED</span>
-      <strong id="previewReference">JOHN 3:16 • KJV</strong>
-      <p id="previewText">Choose a translation, book, and passage, then select Find Scripture.</p>
+    <section class="panel lookup">
+      <div class="section-head">
+        <h2><svg><use href="assets/dock-icons.svg#book"/></svg>Passage</h2>
+      </div>
+      <form id="lookup" class="controls">
+        <label class="field translation">Translation
+          <select id="translation">
+            <option value="kjv">KJV • King James Version</option>
+            <option value="web">WEB • World English Bible</option>
+            <option value="asv">ASV • American Standard Version</option>
+          </select>
+        </label>
+        <label class="field">Book<select id="book"></select></label>
+        <label class="field">Chapter and verse
+          <input id="passage" value="3:16" required autocomplete="off" placeholder="3:16 or 3:16-21">
+          <span class="example">For multiple verses, enter a range like 3:16-21.</span>
+        </label>
+        <button id="load" class="primary-action"><svg><use href="assets/dock-icons.svg#search"/></svg><span>Find scripture</span></button>
+        <p id="error" role="alert" hidden></p>
+      </form>
     </section>
-
-    <div class="transport">
-      <button id="previous" class="secondary">‹ PREVIOUS</button>
-      <button id="next" class="secondary">NEXT ›</button>
-    </div>
-
-    <div class="auto-row">
-      <label class="check"><input id="autoAdvance" type="checkbox" checked> AUTO-ADVANCE VERSES</label>
-      <select id="interval" aria-label="Auto-advance speed">
-        <option value="8">8 SEC</option>
-        <option value="10" selected>10 SEC</option>
-        <option value="12">12 SEC</option>
-        <option value="15">15 SEC</option>
-      </select>
-    </div>
-
-    <div class="on-air-row">
-      <div><strong>SCRIPTURE BANNER</strong><small>CENTERED AT THE BOTTOM</small></div>
-      <label class="toggle">
-        <input id="visible" type="checkbox">
-        <span><i></i></span>
-        <b>OFF</b>
-      </label>
-    </div>
-    <p>When ON, a multi-verse passage advances automatically. Use Previous or Next to follow the reader manually.</p>
+    <section class="panel reader">
+      <div class="verse-preview" aria-live="polite">
+        <div class="split">
+          <span class="eyebrow"><svg><use href="assets/dock-icons.svg#eye"/></svg>Preview</span>
+          <span id="verseCount"></span>
+        </div>
+        <p id="previewText"></p>
+        <strong id="previewReference"></strong>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="previous"><svg><use href="assets/dock-icons.svg#left"/></svg>Previous</button>
+          <button id="next">Next<svg><use href="assets/dock-icons.svg#right"/></svg></button>
+        </div>
+        <div class="split auto-row">
+          <label class="switch"><input id="autoAdvance" type="checkbox" role="switch" checked><span class="track"></span>Auto-advance</label>
+          <select id="interval" aria-label="Auto-advance speed">
+            <option value="8">8 seconds</option>
+            <option value="10" selected>10 seconds</option>
+            <option value="12">12 seconds</option>
+            <option value="15">15 seconds</option>
+          </select>
+        </div>
+        <label class="action primary-action toggle">
+          <input id="visible" type="checkbox" role="switch" aria-label="Scripture on air">
+          <svg><use href="assets/dock-icons.svg#broadcast"/></svg><b>Show scripture</b>
+        </label>
+      </div>
+    </section>
   </main>
-  <footer>WE BELIEVE GOD</footer>
-  <script src="scripture-control.js"></script>
+  <script src="scripture-control.js?v=noir-1"></script>
 </body>
 </html>

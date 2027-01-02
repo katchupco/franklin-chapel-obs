@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bg" x2=".85" y2=".65">
+      <stop stop-color="#130f21"/><stop offset=".57" stop-color="#271744"/><stop offset="1" stop-color="#110e19"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".4" y1=".25" x2=".75" y2=".7">
+      <stop stop-color="#602aab" stop-opacity="0"/><stop offset=".28" stop-color="#7d35cd" stop-opacity=".38"/>
+      <stop offset=".48" stop-color="#985bee"/><stop offset=".54" stop-color="#bd8fff"/><stop offset=".65" stop-color="#7035cd"/><stop offset="1" stop-color="#26104b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2=".95" y1=".7" y2=".2">
+      <stop stop-color="#171022"/><stop offset=".62" stop-color="#492084"/><stop offset="1" stop-color="#b48afa"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".4" y1=".4" x2=".6" y2=".75">
+      <stop stop-color="#b88cf8"/><stop offset=".18" stop-color="#7128c1"/><stop offset="1" stop-color="#140d25"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H900V506H0z"/>
+  <path fill="url(#silk)" d="M0 248C448 327 572 312 900 -236V506H0Z"/>
+  <path fill="url(#edge)" d="M0 219C533 376 619 105 900 -65V506H0Z"/>
+  <path fill="url(#fold)" d="M0 172C632 420 596 38 900 58V506H0Z"/>
+  <path fill="url(#bg)" opacity=".78" d="M0 172C555 423 623 102 900 58V506H0Z"/>
+  <path fill="url(#silk)" d="M0 112C501 505 740 155 900 168V506H0Z"/>
+  <path fill="url(#bg)" d="M0 117C465 502 737 196 900 170V506H0Z"/>
+  <path fill="url(#edge)" opacity=".42" d="M0 118C387 488 610 235 900 241V506H0Z"/>
+  <path fill="url(#bg)" d="M0 172C428 466 680 241 900 242V506H0Z"/>
+</svg>

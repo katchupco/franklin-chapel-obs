@@ -12,6 +12,8 @@
       width:min(100vw,177.78vh);height:min(56.25vw,100vh);
       background:url("../assets/facebook/1166302139715353.jpg") center 35% / cover;
     }
+    .dock .stage {background:#191124 url("assets/noir-wave.svg") center / cover}
+    .dock .fc-caption,.dock .fc-caption .copy > *,.dock .fc-caption::after {animation:none; transition:none}
   </style>
 </head>
 <body class="overlay-source">
@@ -30,7 +32,13 @@
   <script>
     const lower=document.querySelector("#lower");
     const cycle=()=>{lower.classList.add("show");setTimeout(()=>lower.classList.remove("show"),7000)};
-    cycle();setInterval(cycle,11000);
+    if (new URLSearchParams(location.search).has("dock")) {
+      document.body.classList.add("dock");
+      lower.classList.add("show");
+    } else {
+      cycle();
+      setInterval(cycle,11000);
+    }
   </script>
 </body>
 </html>
