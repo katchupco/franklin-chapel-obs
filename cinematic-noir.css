@@ -675,12 +675,15 @@ body[data-scene="scripturelower"] .wash{display:none}
 
 /* Main title scenes only. Welcome and the transparent live feed keep their own look. */
 .noir .brand{gap:1.05vw}
-.noir .brand .site-logo{
+body[data-theme="main"][data-scene="welcome"] .brand{left:8%}
+.noir .brand .site-logo,
+body[data-theme="main"][data-scene="welcome"] .site-logo{
   width:4.35vw;
   height:auto;
   mix-blend-mode:normal;
   filter:drop-shadow(0 3px 9px rgba(0,0,0,.4));
 }
+body[data-theme="main"][data-scene="welcome"] .site-logo{width:6vw}
 .noir .message h1{letter-spacing:-.037em;line-height:.87}
 .noir[data-scene="ending"] .message h1{font-size:8.15vw!important}
 .noir .countdown strong{letter-spacing:-.045em}
