@@ -14,10 +14,6 @@ const fallback = {
   venue:"Franklin Chapel AME Zion", photo:"assets/current-gallery-sanctuary.jpg"
 };
 
-if (new URLSearchParams(location.search).get("preview") === "1") {
-  document.body.classList.add("preview");
-}
-
 const decoder = document.createElement("textarea");
 function plainText(value) {
   decoder.innerHTML = String(value || "");

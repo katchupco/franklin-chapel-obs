@@ -42,8 +42,7 @@ camera and frame the presenter in the left 60%. The right panel shows one full
 flyer every eight seconds. A lower third across the bottom of the frame shows the
 date, event, time and location alongside a fixed calendar QR code. It refreshes
 the church feed every 15 minutes and shows Sunday worship details if no current
-events are available. The gallery adds `?preview=1` for a sample camera photo.
-Leave that parameter off in OBS.
+events are available. The gallery marks the transparent camera area, as in 02.
 
 The Narrated Announcement Reel uses the nine current event graphics in date order,
 with timed voiceovers, continuous background music, and automatic music ducking.
