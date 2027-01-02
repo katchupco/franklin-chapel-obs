@@ -15,23 +15,33 @@ main {
   position:absolute;
   inset:0 0 0 60%;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 5% 12%,#8638c4aa,transparent 53%),
-    radial-gradient(ellipse at 100% 84%,#922ef68c,transparent 60%),
-    linear-gradient(137deg,#2d1148,#0b0613 63%,#241039);
-  box-shadow:-.5vw 0 2.8vw #11061c55;
+  isolation:isolate;
+  /* Let the camera beneath the OBS browser source show through the glass. */
+  background:linear-gradient(180deg,#1c113239,#1009239c);
+  box-shadow:-.5vw 0 2.8vw #11061c55,inset 1px 0 #efe7ff52;
 }
-.backdrop::before,.backdrop::after {
+/* Diffuse only the stained glass. The flyer and the QR code stay crisp. */
+.backdrop::before {
   content:"";
   position:absolute;
-  width:160%;
-  height:130%;
-  border-radius:50%;
-  transform:rotate(32deg);
-  box-shadow:0 0 0 1px #d5b1ff55,0 0 3vw #ad57ff6b,0 0 8vw #b960ff44;
+  inset:-.7vw;
+  background:
+    radial-gradient(ellipse at 50% 0%,transparent 5%,#150b3352 42%,#09051bdb 90%),
+    url("assets/chapel-stained-glass.webp") center / 100% 100%;
+  filter:blur(.22vw);
+  opacity:.62;
 }
-.backdrop::before { left:13%; top:-70% }
-.backdrop::after { right:10%; bottom:-68%; transform:rotate(46deg) }
+.backdrop::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 44% 27% at 53% -4%,#ffedcc9c,transparent 84%),
+    linear-gradient(113deg,transparent 20%,#bd96ff15 24%,#fff1db33 25%,transparent 28%,
+      #efe2ff24 29%,transparent 37%),
+    linear-gradient(160deg,#b496ff26,transparent 40%,#28165926 63%,#0b051c66);
+  box-shadow:inset 0 1px 0 #ffffff42,inset -1px 0 #e7d7ff38;
+}
 header {
   position:absolute;
   top:5.2%;
@@ -87,7 +97,7 @@ figure {
   min-width:0;
   min-height:0;
   border-radius:.72vw;
-  box-shadow:0 1vw 2.2vw #08031380,0 0 0 1px #fff2;
+  box-shadow:0 1vw 2.2vw #0803139e,0 0 0 1px #fff5,0 0 0 .32vw #ffffff0d;
 }
 .photo .flyer { width:100%; height:100%; object-fit:cover; object-position:50% 37% }
 .date {
@@ -161,11 +171,13 @@ footer::before {
 }
 footer img { width:8vw; border-radius:.36vw }
 @media (prefers-reduced-motion:no-preference) {
+  .backdrop::after { animation:windowLight 12s ease-in-out infinite alternate }
   .banner,footer { animation:lift .65s cubic-bezier(.2,.85,.25,1) both }
   article { transition:opacity .22s ease }
   article.active { transition:opacity .38s ease .18s }
   .active .details,.active .date { animation:lift .64s cubic-bezier(.2,.85,.25,1) both }
   .active figure { animation:reveal .8s cubic-bezier(.2,.85,.25,1) both }
 }
+@keyframes windowLight { from{opacity:.58} to{opacity:1} }
 @keyframes lift { from{transform:translateY(1vw)} to{transform:none} }
 @keyframes reveal { from{transform:translateY(.7vw) scale(.98)} to{transform:none} }
